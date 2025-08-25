@@ -48,9 +48,10 @@ export default function HeroOverlay({
       <div
         className='
           relative z-20 w-full h-full
-          flex flex-col items-center justify-center
+          flex flex-col items-center justify-start
           pointer-events-auto
           px-2 sm:px-4 lg:px-6
+          pt-[25vh] sm:pt-[28vh] lg:pt-[35vh]
         '
       >
         <div className='w-full mx-auto text-center'>{children}</div>

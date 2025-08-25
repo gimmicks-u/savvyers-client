@@ -30,7 +30,7 @@ export default function SearchInput({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`w-full max-w-4xl mx-auto ${className}`}
+      className={`w-full max-w-2xl mx-auto ${className}`}
     >
       <div className='flex items-center rounded-full border border-gray-200 bg-white/10 backdrop-blur-md shadow-[4px_4px_12px_rgba(0,0,0,0.15)] px-6 py-1.5 sm:px-8 sm:py-2 transition-all duration-200 hover:shadow-[4px_4px_16px_rgba(0,0,0,0.2)] focus-within:ring-2 focus-within:ring-blue-500 focus-within:ring-opacity-50'>
         <Search
