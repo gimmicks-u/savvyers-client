@@ -32,8 +32,8 @@ export default function Home() {
   ];
 
   return (
-    <>
-      <Card></Card>
+    // <div className='pt-24'>
+    <div>
       <LogoLoop
         logos={foodIcons1}
         speed={70}
@@ -67,6 +67,28 @@ export default function Home() {
         fadeOutColor='#ffffff'
         ariaLabel='가공식품 영양성분 비교 제품들'
       />
-    </>
+      <LogoLoop
+        logos={foodIcons3}
+        speed={70}
+        direction='left'
+        logoHeight={200}
+        gap={40}
+        pauseOnHover={false}
+        fadeOut
+        fadeOutColor='#ffffff'
+        ariaLabel='가공식품 영양성분 비교 제품들'
+      />
+      <LogoLoop
+        logos={foodIcons3}
+        speed={70}
+        direction='left'
+        logoHeight={200}
+        gap={40}
+        pauseOnHover={false}
+        fadeOut
+        fadeOutColor='#ffffff'
+        ariaLabel='가공식품 영양성분 비교 제품들'
+      />
+    </div>
   );
 }
