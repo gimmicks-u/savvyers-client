@@ -276,7 +276,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
           '[--logoloop-logoHeight:28px]',
           '[--logoloop-fadeColorAuto:#ffffff]',
           'dark:[--logoloop-fadeColorAuto:#0b0b0b]',
-          scaleOnHover && 'py-[calc(var(--logoloop-logoHeight)*0.1)]',
+          // scaleOnHover && 'py-[calc(var(--logoloop-logoHeight)*0.1)]',
           className
         ),
       [scaleOnHover, className]
@@ -312,7 +312,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
               'inline-flex items-center justify-center',
               // Card styling: 둥근 모서리, 회색 보더
               'rounded-2xl border border-gray-200 bg-white overflow-hidden',
-              'p-3',
+              'p-2',
               'motion-reduce:transition-none',
               scaleOnHover &&
                 'transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/item:border-gray-300'
