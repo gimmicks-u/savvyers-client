@@ -50,10 +50,10 @@ export default function HeroOverlay({
           relative z-20 w-full h-full
           flex flex-col items-center justify-center
           pointer-events-auto
-          px-4 sm:px-6 lg:px-8
+          px-2 sm:px-4 lg:px-6
         '
       >
-        <div className='max-w-4xl mx-auto text-center'>{children}</div>
+        <div className='w-full mx-auto text-center'>{children}</div>
       </div>
     </div>
   );
