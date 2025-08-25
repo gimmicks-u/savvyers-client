@@ -1,6 +1,7 @@
 'use client';
 
 import LogoLoop from '@/animations/LogoLoop/LogoLoop';
+import HeroOverlay from '@/components/HeroOverlay';
 
 export default function Home() {
   const foodIcons1 = [
@@ -34,52 +35,77 @@ export default function Home() {
   ];
 
   return (
-    // <div className='pt-24'>
-    <div>
-      <LogoLoop
-        logos={foodIcons1}
-        speed={50}
-        direction='left'
-        logoHeight={'clamp(150px, 18vw, 200px)'}
-        gap={20}
-        pauseOnHover={false}
-        fadeOut
-        fadeOutColor='#ffffff'
-        ariaLabel='가공식품 영양성분 비교 제품들'
-      />
-      <LogoLoop
-        logos={foodIcons2}
-        speed={50}
-        direction='right'
-        logoHeight={'clamp(150px, 18vw, 200px)'}
-        gap={20}
-        pauseOnHover={false}
-        fadeOut
-        fadeOutColor='#ffffff'
-        ariaLabel='가공식품 영양성분 비교 제품들'
-      />
-      <LogoLoop
-        logos={foodIcons3}
-        speed={50}
-        direction='left'
-        logoHeight={'clamp(150px, 18vw, 200px)'}
-        gap={20}
-        pauseOnHover={false}
-        fadeOut
-        fadeOutColor='#ffffff'
-        ariaLabel='가공식품 영양성분 비교 제품들'
-      />
-      <LogoLoop
-        logos={foodIcons4}
-        speed={50}
-        direction='right'
-        logoHeight={'clamp(150px, 18vw, 200px)'}
-        gap={20}
-        pauseOnHover={false}
-        fadeOut
-        fadeOutColor='#ffffff'
-        ariaLabel='가공식품 영양성분 비교 제품들'
-      />
+    <div className='relative min-h-screen'>
+      {/* LogoLoop 애니메이션 배경 */}
+      <div>
+        <LogoLoop
+          logos={foodIcons1}
+          speed={50}
+          direction='left'
+          logoHeight={'clamp(150px, 18vw, 200px)'}
+          gap={20}
+          pauseOnHover={false}
+          fadeOut
+          fadeOutColor='#ffffff'
+          ariaLabel='가공식품 영양성분 비교 제품들'
+        />
+        <LogoLoop
+          logos={foodIcons2}
+          speed={50}
+          direction='right'
+          logoHeight={'clamp(150px, 18vw, 200px)'}
+          gap={20}
+          pauseOnHover={false}
+          fadeOut
+          fadeOutColor='#ffffff'
+          ariaLabel='가공식품 영양성분 비교 제품들'
+        />
+        <LogoLoop
+          logos={foodIcons3}
+          speed={50}
+          direction='left'
+          logoHeight={'clamp(150px, 18vw, 200px)'}
+          gap={20}
+          pauseOnHover={false}
+          fadeOut
+          fadeOutColor='#ffffff'
+          ariaLabel='가공식품 영양성분 비교 제품들'
+        />
+        <LogoLoop
+          logos={foodIcons4}
+          speed={50}
+          direction='right'
+          logoHeight={'clamp(150px, 18vw, 200px)'}
+          gap={20}
+          pauseOnHover={false}
+          fadeOut
+          fadeOutColor='#ffffff'
+          ariaLabel='가공식품 영양성분 비교 제품들'
+        />
+      </div>
+
+      {/* 히어로 오버레이 - 서비스 소개 영역 */}
+      <HeroOverlay>
+        <div className='space-y-6'>
+          <div className='space-y-2'>
+            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight'>
+              똑똑한 영양성분 비교
+            </h1>
+            <p className='text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto'>
+              가공식품의 영양정보를 한눈에 비교하고 건강한 선택을 도와드립니다
+            </p>
+          </div>
+
+          <div className='flex flex-col sm:flex-row gap-4 justify-center items-center'>
+            <button className='px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors'>
+              제품 비교하기
+            </button>
+            <button className='px-8 py-3 border border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-50 transition-colors'>
+              더 알아보기
+            </button>
+          </div>
+        </div>
+      </HeroOverlay>
     </div>
   );
 }
