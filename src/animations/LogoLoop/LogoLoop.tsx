@@ -311,7 +311,9 @@ export const LogoLoop = React.memo<LogoLoopProps>(
             className={cx(
               'inline-flex items-center justify-center',
               // Card styling: 둥근 모서리, 회색 보더
-              'rounded-2xl border border-gray-200 bg-white overflow-hidden',
+              // 개발용 border
+              // 'rounded-2xl border border-gray-200 bg-white overflow-hidden',
+              'rounded-2xl bg-white overflow-hidden',
               'p-2',
               'motion-reduce:transition-none',
               scaleOnHover &&
