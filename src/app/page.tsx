@@ -38,10 +38,10 @@ export default function Home() {
     <div>
       <LogoLoop
         logos={foodIcons1}
-        speed={70}
+        speed={50}
         direction='left'
         logoHeight={'clamp(150px, 18vw, 200px)'}
-        gap={40}
+        gap={20}
         pauseOnHover={false}
         fadeOut
         fadeOutColor='#ffffff'
@@ -49,10 +49,10 @@ export default function Home() {
       />
       <LogoLoop
         logos={foodIcons2}
-        speed={70}
+        speed={50}
         direction='right'
         logoHeight={'clamp(150px, 18vw, 200px)'}
-        gap={40}
+        gap={20}
         pauseOnHover={false}
         fadeOut
         fadeOutColor='#ffffff'
@@ -60,10 +60,10 @@ export default function Home() {
       />
       <LogoLoop
         logos={foodIcons3}
-        speed={70}
+        speed={50}
         direction='left'
         logoHeight={'clamp(150px, 18vw, 200px)'}
-        gap={40}
+        gap={20}
         pauseOnHover={false}
         fadeOut
         fadeOutColor='#ffffff'
@@ -71,10 +71,10 @@ export default function Home() {
       />
       <LogoLoop
         logos={foodIcons4}
-        speed={70}
+        speed={50}
         direction='right'
         logoHeight={'clamp(150px, 18vw, 200px)'}
-        gap={40}
+        gap={20}
         pauseOnHover={false}
         fadeOut
         fadeOutColor='#ffffff'
