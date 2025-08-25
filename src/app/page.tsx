@@ -1,6 +1,7 @@
 'use client';
 
 import LogoLoop from '@/animations/LogoLoop/LogoLoop';
+import SplitText from '@/animations/SplitText/SplitText';
 import HeroOverlay from '@/components/HeroOverlay';
 
 export default function Home() {
@@ -88,9 +89,20 @@ export default function Home() {
       <HeroOverlay>
         <div className='space-y-6'>
           <div className='space-y-2'>
-            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight'>
-              똑똑한 영양성분 비교
-            </h1>
+            <SplitText
+              text='똑똑한 영양정보 비교'
+              className='text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight'
+              delay={60}
+              duration={2}
+              ease='bounce.out'
+              splitType='chars'
+              from={{ opacity: 0, y: 40 }}
+              to={{ opacity: 1, y: 0 }}
+              threshold={0.1}
+              rootMargin='-100px'
+              textAlign='center'
+            />
+
             <p className='text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto'>
               가공식품의 영양정보를 한눈에 비교하고 건강한 선택을 도와드립니다
             </p>
