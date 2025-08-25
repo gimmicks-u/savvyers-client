@@ -29,7 +29,7 @@ export interface LogoLoopProps {
   speed?: number;
   direction?: 'left' | 'right';
   width?: number | string;
-  logoHeight?: number;
+  logoHeight?: number | string;
   gap?: number;
   pauseOnHover?: boolean;
   fadeOut?: boolean;
@@ -260,7 +260,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
       () =>
         ({
           '--logoloop-gap': `${gap}px`,
-          '--logoloop-logoHeight': `${logoHeight}px`,
+          '--logoloop-logoHeight': toCssLength(logoHeight),
           ...(fadeOutColor && { '--logoloop-fadeColor': fadeOutColor }),
         } as React.CSSProperties),
       [gap, logoHeight, fadeOutColor]

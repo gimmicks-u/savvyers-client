@@ -1,7 +1,6 @@
 'use client';
 
 import LogoLoop from '@/animations/LogoLoop/LogoLoop';
-import { Card } from '@/components/ui/card';
 
 export default function Home() {
   const foodIcons1 = [
@@ -38,7 +37,7 @@ export default function Home() {
         logos={foodIcons1}
         speed={70}
         direction='left'
-        logoHeight={200}
+        logoHeight={'clamp(150px, 18vw, 200px)'}
         gap={40}
         pauseOnHover={false}
         fadeOut
@@ -49,7 +48,7 @@ export default function Home() {
         logos={foodIcons2}
         speed={70}
         direction='right'
-        logoHeight={200}
+        logoHeight={'clamp(150px, 18vw, 200px)'}
         gap={40}
         pauseOnHover={false}
         fadeOut
@@ -60,7 +59,18 @@ export default function Home() {
         logos={foodIcons3}
         speed={70}
         direction='left'
-        logoHeight={200}
+        logoHeight={'clamp(150px, 18vw, 200px)'}
+        gap={40}
+        pauseOnHover={false}
+        fadeOut
+        fadeOutColor='#ffffff'
+        ariaLabel='가공식품 영양성분 비교 제품들'
+      />
+      <LogoLoop
+        logos={foodIcons3}
+        speed={70}
+        direction='right'
+        logoHeight={'clamp(150px, 18vw, 200px)'}
         gap={40}
         pauseOnHover={false}
         fadeOut
@@ -71,18 +81,7 @@ export default function Home() {
         logos={foodIcons3}
         speed={70}
         direction='left'
-        logoHeight={200}
-        gap={40}
-        pauseOnHover={false}
-        fadeOut
-        fadeOutColor='#ffffff'
-        ariaLabel='가공식품 영양성분 비교 제품들'
-      />
-      <LogoLoop
-        logos={foodIcons3}
-        speed={70}
-        direction='left'
-        logoHeight={200}
+        logoHeight={'clamp(150px, 18vw, 200px)'}
         gap={40}
         pauseOnHover={false}
         fadeOut
