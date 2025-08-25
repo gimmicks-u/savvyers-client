@@ -1,3 +1,5 @@
+'use client';
+
 import React, {
   useCallback,
   useEffect,
@@ -204,7 +206,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
     pauseOnHover = true,
     fadeOut = false,
     fadeOutColor,
-    scaleOnHover = false,
+    scaleOnHover = true,
     ariaLabel = 'Partner logos',
     className,
     style,
@@ -308,20 +310,21 @@ export const LogoLoop = React.memo<LogoLoopProps>(
           <div
             className={cx(
               'inline-flex items-center justify-center',
-              // Card styling: 둥근 모서리, 회색 보더, 5시 방향 그림자
-              'rounded-2xl border border-gray-200 bg-white',
-              // 'shadow-[4px_4px_12px_rgba(0,0,0,0.15)]',
+              // Card styling: 둥근 모서리, 회색 보더
+              'rounded-2xl border border-gray-200 bg-white overflow-hidden',
               'p-3',
               'motion-reduce:transition-none',
               scaleOnHover &&
-                'transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/item:scale-110'
+                'transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/item:border-gray-300'
             )}
           >
             <img
               className={cx(
                 'h-[var(--logoloop-logoHeight)] w-auto block object-contain',
                 '[-webkit-user-drag:none] pointer-events-none',
-                '[image-rendering:-webkit-optimize-contrast]'
+                '[image-rendering:-webkit-optimize-contrast]',
+                scaleOnHover &&
+                  'transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/item:scale-105'
               )}
               src={(item as any).src}
               srcSet={(item as any).srcSet}
