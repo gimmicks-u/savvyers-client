@@ -11,6 +11,7 @@ export default function Home() {
     { src: '/butter.png' },
     { src: '/canned_soup.png' },
     { src: '/cereal.png' },
+    { src: '/yogurt.png' },
   ];
 
   const foodIcons2 = [
@@ -18,6 +19,7 @@ export default function Home() {
     { src: '/coke.png' },
     { src: '/cookie.png' },
     { src: '/jelly.png' },
+    { src: '/bread.png' },
   ];
 
   const foodIcons3 = [
@@ -25,6 +27,7 @@ export default function Home() {
     { src: '/pizza.png' },
     { src: '/popcorn.png' },
     { src: '/potato_chips.png' },
+    { src: '/chicken.png' },
   ];
 
   const foodIcons4 = [
@@ -33,7 +36,14 @@ export default function Home() {
     { src: '/ketchup.png' },
     { src: '/milk.png' },
     { src: '/soda.png' },
-    { src: '/yogurt.png' },
+  ];
+
+  const foodIcons5 = [
+    { src: '/dumpling.png' },
+    { src: '/fruit.png' },
+    { src: '/hotdog.png' },
+    { src: '/icecream.png' },
+    { src: '/orange_juice.png' },
   ];
 
   return (
@@ -84,6 +94,17 @@ export default function Home() {
           fadeOutColor='#ffffff'
           ariaLabel='가공식품 영양성분 비교 제품들'
         />
+        <LogoLoop
+          logos={foodIcons5}
+          speed={50}
+          direction='right'
+          logoHeight={'clamp(150px, 18vw, 200px)'}
+          gap={20}
+          pauseOnHover={false}
+          fadeOut
+          fadeOutColor='#ffffff'
+          ariaLabel='가공식품 영양성분 비교 제품들'
+        />
       </div>
 
       {/* 히어로 오버레이 - 서비스 소개 영역 */}
@@ -91,7 +112,23 @@ export default function Home() {
         <div className='space-y-4'>
           <div className='space-y-2'>
             <SplitText
-              text='똑똑한 영양정보 비교'
+              // text='흩어져 있는 영양정보, 한눈에 비교하고 선택하세요.'
+              text='흩어져 있는 영양정보'
+              className='text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight'
+              delay={60}
+              duration={2}
+              ease='bounce.out'
+              splitType='chars'
+              from={{ opacity: 0, y: 40 }}
+              to={{ opacity: 1, y: 0 }}
+              threshold={0.1}
+              rootMargin='-100px'
+              textAlign='center'
+            />
+            <br />
+            <SplitText
+              // text='흩어져 있는 영양정보, 한눈에 비교하고 선택하세요.'
+              text='한눈에 비교하고 스마트하게 쇼핑.'
               className='text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight'
               delay={60}
               duration={2}
