@@ -7,93 +7,63 @@ import HeroOverlay from '@/components/HeroOverlay';
 import SearchInput from '@/components/ui/SearchInput';
 
 export default function Home() {
-  const foodIcons1 = [
-    { src: '/biscuits.webp' },
-    { src: '/butter.webp' },
-    { src: '/canned_soup.webp' },
-    { src: '/cereal.webp' },
-    { src: '/yogurt.webp' },
-    { src: '/dumpling.webp' },
-    { src: '/chicken_breast.webp' },
-  ];
+  const foodIcons = [
+    [
+      { src: '/biscuits.webp' },
+      { src: '/butter.webp' },
+      { src: '/canned_soup.webp' },
+      { src: '/cereal.webp' },
+      { src: '/yogurt.webp' },
+      { src: '/dumpling.webp' },
+      { src: '/chicken_breast.webp' },
+    ],
+    [
+      { src: '/coffee.webp' },
+      { src: '/coke.webp' },
+      { src: '/cookie.webp' },
+      { src: '/jelly.webp' },
+      { src: '/bread.webp' },
+      { src: '/fruit.webp' },
+      { src: '/cheese_cake.webp' },
+    ],
+    [
+      { src: '/noodle.webp' },
+      { src: '/pizza.webp' },
+      { src: '/popcorn.webp' },
+      { src: '/potato_chips.webp' },
+      { src: '/chicken.webp' },
+      { src: '/hotdog.webp' },
+    ],
 
-  const foodIcons2 = [
-    { src: '/coffee.webp' },
-    { src: '/coke.webp' },
-    { src: '/cookie.webp' },
-    { src: '/jelly.webp' },
-    { src: '/bread.webp' },
-    { src: '/fruit.webp' },
-    { src: '/cheese_cake.webp' },
-  ];
-
-  const foodIcons3 = [
-    { src: '/noodle.webp' },
-    { src: '/pizza.webp' },
-    { src: '/popcorn.webp' },
-    { src: '/potato_chips.webp' },
-    { src: '/chicken.webp' },
-    { src: '/hotdog.webp' },
-  ];
-
-  const foodIcons4 = [
-    { src: '/cheese.webp' },
-    { src: '/chocolate.webp' },
-    { src: '/ketchup.webp' },
-    { src: '/milk.webp' },
-    { src: '/soda.webp' },
-    { src: '/icecream.webp' },
-    { src: '/orange_juice.webp' },
+    [
+      { src: '/cheese.webp' },
+      { src: '/chocolate.webp' },
+      { src: '/ketchup.webp' },
+      { src: '/milk.webp' },
+      { src: '/soda.webp' },
+      { src: '/icecream.webp' },
+      { src: '/orange_juice.webp' },
+    ],
   ];
 
   return (
     <div className='relative min-h-screen'>
       {/* LogoLoop 애니메이션 배경 */}
       <div>
-        <LogoLoop
-          logos={foodIcons1}
-          speed={50}
-          direction='left'
-          logoHeight={'clamp(150px, 18vw, 200px)'}
-          gap={20}
-          pauseOnHover={false}
-          fadeOut
-          fadeOutColor='#ffffff'
-          ariaLabel='가공식품 영양성분 비교 제품들'
-        />
-        <LogoLoop
-          logos={foodIcons2}
-          speed={50}
-          direction='right'
-          logoHeight={'clamp(150px, 18vw, 200px)'}
-          gap={20}
-          pauseOnHover={false}
-          fadeOut
-          fadeOutColor='#ffffff'
-          ariaLabel='가공식품 영양성분 비교 제품들'
-        />
-        <LogoLoop
-          logos={foodIcons3}
-          speed={50}
-          direction='left'
-          logoHeight={'clamp(150px, 18vw, 200px)'}
-          gap={20}
-          pauseOnHover={false}
-          fadeOut
-          fadeOutColor='#ffffff'
-          ariaLabel='가공식품 영양성분 비교 제품들'
-        />
-        <LogoLoop
-          logos={foodIcons4}
-          speed={50}
-          direction='right'
-          logoHeight={'clamp(150px, 18vw, 200px)'}
-          gap={20}
-          pauseOnHover={false}
-          fadeOut
-          fadeOutColor='#ffffff'
-          ariaLabel='가공식품 영양성분 비교 제품들'
-        />
+        {foodIcons.map((icon, index) => (
+          <LogoLoop
+            key={index}
+            logos={icon}
+            speed={50}
+            direction='left'
+            logoHeight={'clamp(150px, 18vw, 200px)'}
+            gap={20}
+            pauseOnHover={false}
+            fadeOut
+            fadeOutColor='#ffffff'
+            ariaLabel='가공식품 영양성분 비교 제품들'
+          />
+        ))}
       </div>
 
       {/* 히어로 오버레이 - 서비스 소개 영역 */}
