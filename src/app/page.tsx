@@ -2,6 +2,7 @@
 
 import LogoLoop from '@/animations/LogoLoop/LogoLoop';
 import SplitText from '@/animations/SplitText/SplitText';
+import AutoFitText from '@/components/ui/AutoFitText';
 import HeroOverlay from '@/components/HeroOverlay';
 import SearchInput from '@/components/ui/SearchInput';
 
@@ -23,6 +24,7 @@ export default function Home() {
     { src: '/jelly.png' },
     { src: '/bread.png' },
     { src: '/fruit.png' },
+    { src: '/cheese_cake.png' },
   ];
 
   const foodIcons3 = [
@@ -97,36 +99,53 @@ export default function Home() {
       {/* 히어로 오버레이 - 서비스 소개 영역 */}
       <HeroOverlay>
         <div className='space-y-4'>
-          <div className='space-y-2'>
-            <SplitText
-              // text='흩어져 있는 영양정보, 한눈에 비교하고 선택하세요.'
-              text='흩어져 있는 영양정보'
-              className='text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight'
-              delay={60}
-              duration={2}
-              ease='bounce.out'
-              splitType='chars'
-              from={{ opacity: 0, y: 40 }}
-              to={{ opacity: 1, y: 0 }}
-              threshold={0.1}
-              rootMargin='-100px'
-              textAlign='center'
-            />
-            <br />
-            <SplitText
-              // text='흩어져 있는 영양정보, 한눈에 비교하고 선택하세요.'
-              text='한눈에 비교하고 스마트하게 쇼핑.'
-              className='text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight'
-              delay={60}
-              duration={2}
-              ease='bounce.out'
-              splitType='chars'
-              from={{ opacity: 0, y: 40 }}
-              to={{ opacity: 1, y: 0 }}
-              threshold={0.1}
-              rootMargin='-100px'
-              textAlign='center'
-            />
+          <div>
+            <AutoFitText
+              className='max-w-[92vw] mx-auto'
+              minFontSize={15}
+              maxFontSize={50}
+            >
+              {(ref, style) => (
+                <SplitText
+                  text='흩어져 있는 영양정보'
+                  className='font-bold text-gray-900 tracking-tight m-0'
+                  style={style}
+                  delay={60}
+                  duration={2}
+                  ease='bounce.out'
+                  splitType='chars'
+                  from={{ opacity: 0, y: 40 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                  rootMargin='-100px'
+                  textAlign='center'
+                  ref={ref}
+                />
+              )}
+            </AutoFitText>
+            <AutoFitText
+              className='max-w-[92vw] mx-auto -mt-[12px]'
+              minFontSize={15}
+              maxFontSize={50}
+            >
+              {(ref, style) => (
+                <SplitText
+                  text='한눈에 비교하고 스마트하게 쇼핑.'
+                  className='font-bold text-gray-900 tracking-tight m-0'
+                  style={style}
+                  delay={60}
+                  duration={2}
+                  ease='bounce.out'
+                  splitType='chars'
+                  from={{ opacity: 0, y: 40 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                  rootMargin='-100px'
+                  textAlign='center'
+                  ref={ref}
+                />
+              )}
+            </AutoFitText>
           </div>
 
           <SearchInput
