@@ -12,6 +12,8 @@ export default function Home() {
     { src: '/canned_soup.png' },
     { src: '/cereal.png' },
     { src: '/yogurt.png' },
+    { src: '/dumpling.png' },
+    { src: '/chicken_breast.png' },
   ];
 
   const foodIcons2 = [
@@ -20,6 +22,7 @@ export default function Home() {
     { src: '/cookie.png' },
     { src: '/jelly.png' },
     { src: '/bread.png' },
+    { src: '/fruit.png' },
   ];
 
   const foodIcons3 = [
@@ -28,6 +31,7 @@ export default function Home() {
     { src: '/popcorn.png' },
     { src: '/potato_chips.png' },
     { src: '/chicken.png' },
+    { src: '/hotdog.png' },
   ];
 
   const foodIcons4 = [
@@ -36,12 +40,6 @@ export default function Home() {
     { src: '/ketchup.png' },
     { src: '/milk.png' },
     { src: '/soda.png' },
-  ];
-
-  const foodIcons5 = [
-    { src: '/dumpling.png' },
-    { src: '/fruit.png' },
-    { src: '/hotdog.png' },
     { src: '/icecream.png' },
     { src: '/orange_juice.png' },
   ];
@@ -85,17 +83,6 @@ export default function Home() {
         />
         <LogoLoop
           logos={foodIcons4}
-          speed={50}
-          direction='right'
-          logoHeight={'clamp(150px, 18vw, 200px)'}
-          gap={20}
-          pauseOnHover={false}
-          fadeOut
-          fadeOutColor='#ffffff'
-          ariaLabel='가공식품 영양성분 비교 제품들'
-        />
-        <LogoLoop
-          logos={foodIcons5}
           speed={50}
           direction='right'
           logoHeight={'clamp(150px, 18vw, 200px)'}
