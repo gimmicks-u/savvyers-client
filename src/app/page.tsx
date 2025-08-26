@@ -55,7 +55,7 @@ export default function Home() {
             key={index}
             logos={icon}
             speed={50}
-            direction='left'
+            direction={index % 2 === 0 ? 'left' : 'right'}
             logoHeight={'clamp(150px, 18vw, 200px)'}
             gap={20}
             pauseOnHover={false}
