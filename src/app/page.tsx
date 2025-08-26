@@ -8,42 +8,42 @@ import SearchInput from '@/components/ui/SearchInput';
 
 export default function Home() {
   const foodIcons1 = [
-    { src: '/biscuits.png' },
-    { src: '/butter.png' },
-    { src: '/canned_soup.png' },
-    { src: '/cereal.png' },
-    { src: '/yogurt.png' },
-    { src: '/dumpling.png' },
-    { src: '/chicken_breast.png' },
+    { src: '/biscuits.webp' },
+    { src: '/butter.webp' },
+    { src: '/canned_soup.webp' },
+    { src: '/cereal.webp' },
+    { src: '/yogurt.webp' },
+    { src: '/dumpling.webp' },
+    { src: '/chicken_breast.webp' },
   ];
 
   const foodIcons2 = [
-    { src: '/coffee.png' },
-    { src: '/coke.png' },
-    { src: '/cookie.png' },
-    { src: '/jelly.png' },
-    { src: '/bread.png' },
-    { src: '/fruit.png' },
-    { src: '/cheese_cake.png' },
+    { src: '/coffee.webp' },
+    { src: '/coke.webp' },
+    { src: '/cookie.webp' },
+    { src: '/jelly.webp' },
+    { src: '/bread.webp' },
+    { src: '/fruit.webp' },
+    { src: '/cheese_cake.webp' },
   ];
 
   const foodIcons3 = [
-    { src: '/noodle.png' },
-    { src: '/pizza.png' },
-    { src: '/popcorn.png' },
-    { src: '/potato_chips.png' },
-    { src: '/chicken.png' },
-    { src: '/hotdog.png' },
+    { src: '/noodle.webp' },
+    { src: '/pizza.webp' },
+    { src: '/popcorn.webp' },
+    { src: '/potato_chips.webp' },
+    { src: '/chicken.webp' },
+    { src: '/hotdog.webp' },
   ];
 
   const foodIcons4 = [
-    { src: '/cheese.png' },
-    { src: '/chocolate.png' },
-    { src: '/ketchup.png' },
-    { src: '/milk.png' },
-    { src: '/soda.png' },
-    { src: '/icecream.png' },
-    { src: '/orange_juice.png' },
+    { src: '/cheese.webp' },
+    { src: '/chocolate.webp' },
+    { src: '/ketchup.webp' },
+    { src: '/milk.webp' },
+    { src: '/soda.webp' },
+    { src: '/icecream.webp' },
+    { src: '/orange_juice.webp' },
   ];
 
   return (
