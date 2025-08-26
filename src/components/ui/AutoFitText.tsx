@@ -21,6 +21,10 @@ type AutoFitTextProps = {
    * and we want to keep tiny margins within the container.
    */
   horizontalPadding?: number;
+  /**
+   * When true, allows multi-line content (respects \n) and fits based on the longest line.
+   */
+  multiline?: boolean;
 };
 
 /**
@@ -33,6 +37,7 @@ export default function AutoFitText({
   minFontSize = 16,
   maxFontSize = 72,
   horizontalPadding = 8,
+  multiline = false,
 }: AutoFitTextProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -43,8 +48,8 @@ export default function AutoFitText({
     const textEl = textRef.current;
     if (!wrapper || !textEl) return;
 
-    // Ensure one-line measurement
-    textEl.style.whiteSpace = 'nowrap';
+    // Configure white-space based on mode
+    textEl.style.whiteSpace = multiline ? 'pre-line' : 'nowrap';
     textEl.style.display = 'inline-block';
 
     const available = Math.max(0, wrapper.clientWidth - horizontalPadding * 2);
@@ -70,7 +75,7 @@ export default function AutoFitText({
       if (low > high) break;
     }
     setFontSize(best);
-  }, [horizontalPadding, maxFontSize, minFontSize]);
+  }, [horizontalPadding, maxFontSize, minFontSize, multiline]);
 
   useLayoutEffect(() => {
     fit();
@@ -88,7 +93,10 @@ export default function AutoFitText({
 
   return (
     <div ref={wrapperRef} className={className} style={{ width: '100%' }}>
-      {children(textRef, { fontSize, whiteSpace: 'nowrap' })}
+      {children(textRef, {
+        fontSize,
+        whiteSpace: multiline ? 'pre-line' : 'nowrap',
+      })}
     </div>
   );
 }

@@ -19,6 +19,10 @@ export interface SplitTextProps {
   rootMargin?: string;
   textAlign?: React.CSSProperties['textAlign'];
   onLetterAnimationComplete?: () => void;
+  /**
+   * 줄바꿈(\n)을 실제 줄바꿈으로 보존합니다. true일 때 \n → <br /> 변환.
+   */
+  preserveNewlines?: boolean;
 }
 
 const SplitText = React.forwardRef<HTMLParagraphElement, SplitTextProps>(
@@ -37,6 +41,7 @@ const SplitText = React.forwardRef<HTMLParagraphElement, SplitTextProps>(
       rootMargin = '-100px',
       textAlign = 'center',
       onLetterAnimationComplete,
+      preserveNewlines = true,
     },
     forwardedRef
   ) => {
@@ -156,6 +161,16 @@ const SplitText = React.forwardRef<HTMLParagraphElement, SplitTextProps>(
       onLetterAnimationComplete,
     ]);
 
+    const content =
+      preserveNewlines && text.includes('\n')
+        ? text.split('\n').map((line, idx, arr) => (
+            <React.Fragment key={idx}>
+              {line}
+              {idx < arr.length - 1 ? <br aria-hidden='true' /> : null}
+            </React.Fragment>
+          ))
+        : text;
+
     return (
       <p
         ref={(el) => {
@@ -173,7 +188,7 @@ const SplitText = React.forwardRef<HTMLParagraphElement, SplitTextProps>(
           wordWrap: 'break-word',
         }}
       >
-        {text}
+        {content}
       </p>
     );
   }
