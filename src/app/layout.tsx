@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Providers from './providers';
 import Navigation from '@/components/navigation';
+import ComparisonBar from '@/features/compare/components/ComparisonBar';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -30,7 +31,10 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Navigation />
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <ComparisonBar />
+        </Providers>
       </body>
     </html>
   );
