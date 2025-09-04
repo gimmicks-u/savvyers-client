@@ -98,8 +98,8 @@ export default function Home() {
 
           <SearchInput
             onSearch={(query) => {
-              console.log('검색어:', query);
-              // TODO: 검색 페이지로 이동 또는 검색 결과 처리
+              // 검색 페이지로 이동
+              window.location.href = `/search?q=${encodeURIComponent(query)}`;
             }}
           />
         </div>
