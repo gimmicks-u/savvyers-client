@@ -1,0 +1,210 @@
+{
+  "content": [
+    {
+      "id": 102004,
+      "foodNm": "깻잎무침",
+      "enerc": 136,
+      "prot": 4.29,
+      "fatce": 2,
+      "chocdf": 24.29,
+      "chole": 0,
+      "sugar": 11.43,
+      "mfrNm": "(주)아이씨푸드효모로",
+      "haccpData": {
+        "id": null,
+        "imgurl1": null,
+        "imgurl2": null,
+        "manufacture": null,
+        "prdlstNm": null
+      }
+    },
+    {
+      "id": 102005,
+      "foodNm": "깻잎쌈무",
+      "enerc": 15,
+      "prot": 0.7,
+      "fatce": 0,
+      "chocdf": 3,
+      "chole": 0,
+      "sugar": 0.8,
+      "mfrNm": "(주)한일식품",
+      "haccpData": {
+        "id": null,
+        "imgurl1": null,
+        "imgurl2": null,
+        "manufacture": null,
+        "prdlstNm": null
+      }
+    },
+    {
+      "id": 102006,
+      "foodNm": "난바다 연평도 간장게장",
+      "enerc": 62,
+      "prot": 7,
+      "fatce": 1,
+      "chocdf": 6,
+      "chole": 48,
+      "sugar": 1,
+      "mfrNm": "제이앤에스프레시",
+      "haccpData": {
+        "id": null,
+        "imgurl1": null,
+        "imgurl2": null,
+        "manufacture": null,
+        "prdlstNm": null
+      }
+    },
+    {
+      "id": 102007,
+      "foodNm": "난바다 연평도 양념게장",
+      "enerc": 96,
+      "prot": 10,
+      "fatce": 1,
+      "chocdf": 12,
+      "chole": 46,
+      "sugar": 8,
+      "mfrNm": "제이앤에스프레시",
+      "haccpData": {
+        "id": null,
+        "imgurl1": null,
+        "imgurl2": null,
+        "manufacture": null,
+        "prdlstNm": null
+      }
+    },
+    {
+      "id": 102008,
+      "foodNm": "달래오이도라지무침",
+      "enerc": 159,
+      "prot": 1,
+      "fatce": 1.7,
+      "chocdf": 35,
+      "chole": 0,
+      "sugar": 17,
+      "mfrNm": "(주)녹선",
+      "haccpData": {
+        "id": null,
+        "imgurl1": null,
+        "imgurl2": null,
+        "manufacture": null,
+        "prdlstNm": null
+      }
+    },
+    {
+      "id": 102009,
+      "foodNm": "달래장",
+      "enerc": 75,
+      "prot": 2,
+      "fatce": 3,
+      "chocdf": 10,
+      "chole": 0,
+      "sugar": 1,
+      "mfrNm": "(주)천사푸드",
+      "haccpData": {
+        "id": null,
+        "imgurl1": null,
+        "imgurl2": null,
+        "manufacture": null,
+        "prdlstNm": null
+      }
+    },
+    {
+      "id": 102010,
+      "foodNm": "돌미역품은  간장게장",
+      "enerc": 150,
+      "prot": 20,
+      "fatce": 5,
+      "chocdf": 3,
+      "chole": 85,
+      "sugar": 3,
+      "mfrNm": "바다그린",
+      "haccpData": {
+        "id": null,
+        "imgurl1": null,
+        "imgurl2": null,
+        "manufacture": null,
+        "prdlstNm": null
+      }
+    },
+    {
+      "id": 102011,
+      "foodNm": "돌미역품은 가리비장",
+      "enerc": 55,
+      "prot": 8,
+      "fatce": 0.3,
+      "chocdf": 6,
+      "chole": 20,
+      "sugar": 5,
+      "mfrNm": "바다그린",
+      "haccpData": {
+        "id": null,
+        "imgurl1": null,
+        "imgurl2": null,
+        "manufacture": null,
+        "prdlstNm": null
+      }
+    },
+    {
+      "id": 102012,
+      "foodNm": "돌미역품은 오만둥이장",
+      "enerc": 54,
+      "prot": 9,
+      "fatce": 0.7,
+      "chocdf": 2.3,
+      "chole": 0,
+      "sugar": 0,
+      "mfrNm": "바다그린",
+      "haccpData": {
+        "id": null,
+        "imgurl1": null,
+        "imgurl2": null,
+        "manufacture": null,
+        "prdlstNm": null
+      }
+    },
+    {
+      "id": 102013,
+      "foodNm": "돌미역품은 톳장",
+      "enerc": 30,
+      "prot": 2.5,
+      "fatce": 0.4,
+      "chocdf": 4,
+      "chole": 0,
+      "sugar": 0,
+      "mfrNm": "바다그린",
+      "haccpData": {
+        "id": null,
+        "imgurl1": null,
+        "imgurl2": null,
+        "manufacture": null,
+        "prdlstNm": null
+      }
+    }
+  ],
+  "pageable": {
+    "pageNumber": 0,
+    "pageSize": 10,
+    "sort": {
+      "empty": true,
+      "sorted": false,
+      "unsorted": true
+    },
+    "offset": 0,
+    "paged": true,
+    "unpaged": false
+  },
+  "last": false,
+  "totalElements": 10000,
+  "totalPages": 1000,
+  "first": true,
+  "size": 10,
+  "number": 0,
+  "sort": {
+    "empty": true,
+    "sorted": false,
+    "unsorted": true
+  },
+  "numberOfElements": 10,
+  "empty": false
+}
+

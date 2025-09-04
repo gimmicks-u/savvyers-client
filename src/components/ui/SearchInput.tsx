@@ -1,20 +1,26 @@
 'use client';
 
 import { Search } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface SearchInputProps {
   placeholder?: string;
   onSearch?: (query: string) => void;
   className?: string;
+  defaultValue?: string;
 }
 
 export default function SearchInput({
   placeholder = '가공식품을 검색해보세요',
   onSearch,
   className = '',
+  defaultValue = '',
 }: SearchInputProps) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(defaultValue ?? '');
+
+  useEffect(() => {
+    setQuery(defaultValue ?? '');
+  }, [defaultValue]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
