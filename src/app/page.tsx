@@ -5,8 +5,10 @@ import SplitText from '@/animations/SplitText/SplitText';
 import AutoFitText from '@/components/ui/AutoFitText';
 import HeroOverlay from '@/components/HeroOverlay';
 import SearchInput from '@/components/ui/SearchInput';
+import { useRouter } from 'next/navigation';
 
 export default function Home() {
+  const router = useRouter();
   const foodIcons = [
     [
       { src: '/biscuits.webp' },
@@ -99,7 +101,7 @@ export default function Home() {
           <SearchInput
             onSearch={(query) => {
               // 검색 페이지로 이동
-              window.location.href = `/search?q=${encodeURIComponent(query)}`;
+              router.push(`/search?q=${encodeURIComponent(query)}`);
             }}
           />
         </div>
