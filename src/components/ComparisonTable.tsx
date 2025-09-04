@@ -60,7 +60,9 @@ export default function ComparisonTable({ foods }: ComparisonTableProps) {
                     />
                   </div>
                   <div className="text-center">
-                    <p className="text-xs text-gray-600 font-medium">{food.brand}</p>
+                    <p className="text-xs text-gray-600 font-medium">
+                      {food.brand}
+                    </p>
                     <p className="text-xs text-gray-500">{food.category}</p>
                   </div>
                 </div>
@@ -74,7 +76,10 @@ export default function ComparisonTable({ foods }: ComparisonTableProps) {
               총 용량
             </td>
             {foods.map((food) => (
-              <td key={food.id} className="px-4 py-3 text-center text-sm text-gray-900">
+              <td
+                key={food.id}
+                className="px-4 py-3 text-center text-sm text-gray-900"
+              >
                 {food.nutrition.totalSize}
               </td>
             ))}
@@ -85,7 +90,10 @@ export default function ComparisonTable({ foods }: ComparisonTableProps) {
               1회 제공량
             </td>
             {foods.map((food) => (
-              <td key={food.id} className="px-4 py-3 text-center text-sm text-gray-900">
+              <td
+                key={food.id}
+                className="px-4 py-3 text-center text-sm text-gray-900"
+              >
                 {food.nutrition.servingSize}
               </td>
             ))}
@@ -191,7 +199,7 @@ export default function ComparisonTable({ foods }: ComparisonTableProps) {
           </tr>
 
           {/* 가격 정보 */}
-          {foods.some(f => f.price) && (
+          {foods.some((f) => f.price) && (
             <tr className="border-b border-gray-100 bg-gray-50/50">
               <td className="sticky left-0 bg-gray-50/50 px-4 py-3 text-sm font-medium text-gray-700">
                 가격

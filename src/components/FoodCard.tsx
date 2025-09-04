@@ -30,7 +30,7 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
 
   const handleCompareClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    
+
     if (selected) {
       removeFood(food.id);
       toast({
@@ -46,7 +46,7 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
         });
         return;
       }
-      
+
       const added = addFood(food);
       if (added) {
         toast({
@@ -62,8 +62,8 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
       whileHover={{ y: -4 }}
       transition={{ duration: 0.2 }}
       className={`relative bg-white rounded-xl overflow-hidden cursor-pointer transition-all duration-200 ${
-        mounted && selected 
-          ? 'ring-2 ring-blue-500 shadow-lg shadow-blue-100' 
+        mounted && selected
+          ? 'ring-2 ring-blue-500 shadow-lg shadow-blue-100'
           : 'shadow-md hover:shadow-xl'
       }`}
       onClick={onClick}
@@ -74,7 +74,7 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
           <Check className="w-4 h-4 text-white" />
         </div>
       )}
-      
+
       {/* 이미지 영역 */}
       <div className="relative h-48 bg-gray-50 flex items-center justify-center overflow-hidden">
         <div className="relative w-32 h-32">
@@ -87,21 +87,23 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
           />
         </div>
       </div>
-      
+
       {/* 정보 영역 */}
       <div className="p-4 space-y-3">
         {/* 브랜드 & 카테고리 */}
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-gray-500">{food.brand}</span>
+          <span className="text-xs font-medium text-gray-500">
+            {food.brand}
+          </span>
           <span className="text-xs text-gray-400">•</span>
           <span className="text-xs text-gray-500">{food.category}</span>
         </div>
-        
+
         {/* 제품명 */}
         <h3 className="font-bold text-gray-900 leading-tight line-clamp-2">
           {food.name}
         </h3>
-        
+
         {/* 주요 영양 정보 하이라이트 */}
         <div className="grid grid-cols-3 gap-2 pt-2 border-t border-gray-100">
           <div className="text-center">
@@ -126,7 +128,7 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
             </p>
           </div>
         </div>
-        
+
         {/* 가격 & 비교하기 버튼 */}
         <div className="flex items-center justify-between pt-3 border-t border-gray-100">
           {food.price && (
@@ -134,7 +136,7 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
               {food.price.toLocaleString()}원
             </p>
           )}
-          
+
           <button
             onClick={handleCompareClick}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${

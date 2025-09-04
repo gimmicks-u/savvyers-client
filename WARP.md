@@ -67,7 +67,7 @@ src/
 │   ├── layout.tsx      # Root layout with Navigation
 │   ├── page.tsx        # Homepage with food icons animation
 │   └── providers.tsx   # React Query & Theme providers
-├── components/         
+├── components/
 │   ├── charts/         # Data visualization components (Recharts)
 │   ├── ui/             # Reusable UI components (Shadcn UI based)
 │   └── navigation.tsx  # Main navigation component
@@ -91,22 +91,26 @@ src/
 ## Technology Stack
 
 ### Core Framework
+
 - **Next.js 15.1.0** - React framework with App Router
 - **React 19** - UI library
 - **TypeScript** - Type safety
 
 ### Styling
+
 - **Tailwind CSS** - Utility-first CSS framework
 - **Shadcn UI** - Component library built on Radix UI
 - **tailwindcss-animate** - Animation utilities
 - **@tailwindcss/typography** - Typography plugin
 
 ### State Management
+
 - **Zustand** - Lightweight state management
 - **React Query (TanStack Query)** - Server state management
 - **React Hook Form** - Form state management
 
 ### UI Components & Libraries
+
 - **Framer Motion** - Animation library
 - **GSAP** - Advanced animations
 - **Recharts** - Chart library for data visualization
@@ -114,6 +118,7 @@ src/
 - **html2canvas** - Screenshot functionality
 
 ### Development Tools
+
 - **ESLint** - Linting (with relaxed TypeScript rules)
 - **PostCSS** - CSS processing
 - **Autoprefixer** - CSS vendor prefixes
@@ -121,21 +126,25 @@ src/
 ## Key Patterns
 
 ### Component Organization
+
 - UI components are in `src/components/ui/` following Shadcn UI patterns
 - Page-specific components are co-located with their pages
 - Animation components are isolated in `src/animations/`
 
 ### State Management
+
 - Server state: React Query with 60-second stale time
 - Client state: Zustand for comparison features
 - Form state: React Hook Form with Zod validation
 
 ### TypeScript Configuration
+
 - Strict mode enabled (except `strictNullChecks`)
 - `noImplicitAny` disabled for easier development
 - Path alias: `@/*` maps to `./src/*`
 
 ### ESLint Configuration
+
 - Next.js core-web-vitals and TypeScript presets
 - Relaxed rules for empty object types, explicit any, and unused vars
 
@@ -150,6 +159,7 @@ src/
 ## Common Tasks
 
 ### Adding a New Page
+
 Create a new folder in `src/app/` with a `page.tsx` file:
 
 ```typescript
@@ -160,6 +170,7 @@ export default function YourPage() {
 ```
 
 ### Adding a UI Component
+
 Use Shadcn UI CLI or create in `src/components/ui/`:
 
 ```bash
@@ -168,9 +179,11 @@ npx shadcn-ui@latest add button
 ```
 
 ### Managing Comparison State
+
 Use the comparison store in `src/store/comparisonStore.ts`
 
 ### Working with Animations
+
 - Simple animations: Use Framer Motion
 - Complex animations: Use GSAP (see `src/animations/` for examples)
 - Logo loops and text splits have dedicated components

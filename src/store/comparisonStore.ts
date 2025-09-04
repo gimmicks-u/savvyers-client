@@ -5,22 +5,22 @@ import { Food } from '@/types/food';
 interface ComparisonStore {
   // 비교할 음식 목록 (최대 4개)
   selectedFoods: Food[];
-  
+
   // 음식 추가 (최대 4개 제한)
   addFood: (food: Food) => boolean;
-  
+
   // 음식 제거
   removeFood: (foodId: string) => void;
-  
+
   // 전체 초기화
   clearAll: () => void;
-  
+
   // 특정 음식이 선택되었는지 확인
   isSelected: (foodId: string) => boolean;
-  
+
   // 선택된 음식 개수 가져오기
   getCount: () => number;
-  
+
   // 최대 선택 가능 여부 확인
   isFull: () => boolean;
 }
@@ -35,21 +35,21 @@ export const useComparisonStore = create<ComparisonStore>()(
 
       addFood: (food: Food) => {
         const state = get();
-        
+
         // 이미 선택된 음식인지 확인
         if (state.isSelected(food.id)) {
           return false;
         }
-        
+
         // 최대 개수 초과 체크
         if (state.selectedFoods.length >= MAX_COMPARISON_ITEMS) {
           return false;
         }
-        
+
         set({
           selectedFoods: [...state.selectedFoods, food],
         });
-        
+
         return true;
       },
 
@@ -80,8 +80,8 @@ export const useComparisonStore = create<ComparisonStore>()(
       storage: createJSONStorage(() => localStorage), // 명시적 storage 설정
       partialize: (state) => ({ selectedFoods: state.selectedFoods }), // 저장할 상태 지정
       skipHydration: true, // hydration 문제 방지
-    }
-  )
+    },
+  ),
 );
 
 // 최대 비교 가능 개수 내보내기

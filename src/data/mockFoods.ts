@@ -404,7 +404,7 @@ export const searchFoods = (query: string): Food[] => {
     (food) =>
       food.name.toLowerCase().includes(lowerQuery) ||
       food.brand.toLowerCase().includes(lowerQuery) ||
-      food.category.toLowerCase().includes(lowerQuery)
+      food.category.toLowerCase().includes(lowerQuery),
   );
 };
 
