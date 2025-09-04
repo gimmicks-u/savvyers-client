@@ -11,7 +11,7 @@ import React, {
 type AutoFitTextProps = {
   children: (
     ref: React.Ref<HTMLParagraphElement>,
-    style: React.CSSProperties
+    style: React.CSSProperties,
   ) => React.ReactNode;
   className?: string;
   minFontSize?: number; // px

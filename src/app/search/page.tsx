@@ -50,32 +50,32 @@ function SearchContent() {
     <>
       {/* 네비게이션이 fixed(top-4)로 떠 있기 때문에, 페이지 상단에 여유 공간을 둬서 콘텐츠가 가려지지 않도록 처리 */}
       <div
-        className='h-[calc(theme(spacing.4)+theme(spacing.12))] sm:h-[calc(theme(spacing.4)+theme(spacing.14))]'
-        aria-hidden='true'
+        className="h-[calc(theme(spacing.4)+theme(spacing.12))] sm:h-[calc(theme(spacing.4)+theme(spacing.14))]"
+        aria-hidden="true"
       />
 
       {/* 상단 검색 영역 - 네비게이션 높이만큼 offset을 주어 겹침 방지 */}
-      <div className='sticky top-[calc(theme(spacing.4)+theme(spacing.12))] sm:top-[calc(theme(spacing.4)+theme(spacing.14))] z-40 bg-transparent'>
-        <div className='w-full max-w-4xl mx-auto px-4 py-2'>
+      <div className="sticky top-[calc(theme(spacing.4)+theme(spacing.12))] sm:top-[calc(theme(spacing.4)+theme(spacing.14))] z-40 bg-transparent">
+        <div className="w-full max-w-4xl mx-auto px-4 py-2">
           {/* 검색 입력 */}
           <SearchInput
-            placeholder='가공식품을 검색해보세요'
+            placeholder="가공식품을 검색해보세요"
             onSearch={handleSearch}
-            className='w-full'
-            variant='translucent'
+            className="w-full"
+            variant="translucent"
             fullWidth
           />
         </div>
       </div>
 
       {/* 검색 결과 영역 */}
-      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8'>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* 검색 결과 헤더 */}
-        <div className='mb-6'>
+        <div className="mb-6">
           {searchQuery && (
-            <h1 className='text-2xl font-bold text-gray-900'>
+            <h1 className="text-2xl font-bold text-gray-900">
               "{searchQuery}" 검색 결과
-              <span className='ml-2 text-lg font-normal text-gray-500'>
+              <span className="ml-2 text-lg font-normal text-gray-500">
                 ({searchResults.length}개)
               </span>
             </h1>
@@ -84,18 +84,18 @@ function SearchContent() {
 
         {/* 검색 결과 그리드 */}
         {isLoading ? (
-          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {Array.from({ length: 8 }).map((_, index) => (
               <div
                 key={index}
-                className='bg-gray-100 rounded-xl h-96 animate-pulse'
+                className="bg-gray-100 rounded-xl h-96 animate-pulse"
               />
             ))}
           </div>
         ) : searchResults.length > 0 ? (
           <motion.div
-            initial='hidden'
-            animate='visible'
+            initial="hidden"
+            animate="visible"
             variants={{
               hidden: { opacity: 0 },
               visible: {
@@ -105,7 +105,7 @@ function SearchContent() {
                 },
               },
             }}
-            className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
           >
             {searchResults.map((food) => (
               <motion.div
@@ -120,12 +120,12 @@ function SearchContent() {
             ))}
           </motion.div>
         ) : (
-          <div className='flex flex-col items-center justify-center py-20'>
-            <Search className='w-16 h-16 text-gray-300 mb-4' />
-            <h3 className='text-xl font-semibold text-gray-900 mb-2'>
+          <div className="flex flex-col items-center justify-center py-20">
+            <Search className="w-16 h-16 text-gray-300 mb-4" />
+            <h3 className="text-xl font-semibold text-gray-900 mb-2">
               검색 결과가 없습니다
             </h3>
-            <p className='text-gray-500 text-center max-w-md'>
+            <p className="text-gray-500 text-center max-w-md">
               다른 검색어로 시도해보시거나
               <br />
               카테고리를 변경해보세요
@@ -134,7 +134,7 @@ function SearchContent() {
         )}
 
         {/* 하단 여백 (ComparisonBar를 위한 공간) */}
-        <div className='h-24' />
+        <div className="h-24" />
       </div>
 
       {/* 비교 바 */}
@@ -147,10 +147,10 @@ export default function SearchPage() {
   return (
     <Suspense
       fallback={
-        <div className='flex items-center justify-center min-h-screen'>
-          <div className='text-center'>
-            <div className='w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4' />
-            <p className='text-gray-500'>검색 중...</p>
+        <div className="flex items-center justify-center min-h-screen">
+          <div className="text-center">
+            <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <p className="text-gray-500">검색 중...</p>
           </div>
         </div>
       }

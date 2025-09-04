@@ -21,13 +21,13 @@ export default function HeroOverlay({
     >
       {/* 중앙에서 위아래로 투명해지는 그라데이션 */}
       <div
-        className='
+        className="
           absolute inset-0 w-full h-full
           bg-gradient-to-b 
           from-transparent 
           via-white/80 
           to-transparent
-        '
+        "
         style={{
           backgroundImage: `
             linear-gradient(
@@ -46,15 +46,15 @@ export default function HeroOverlay({
 
       {/* 서비스 소개 텍스트 영역 */}
       <div
-        className='
+        className="
           relative z-20 w-full h-full
           flex flex-col items-center justify-start
           pointer-events-auto
           px-2 sm:px-4 lg:px-6
           pt-[25vh] sm:pt-[28vh] lg:pt-[35vh]
-        '
+        "
       >
-        <div className='w-full mx-auto text-center'>{children}</div>
+        <div className="w-full mx-auto text-center">{children}</div>
       </div>
     </div>
   );

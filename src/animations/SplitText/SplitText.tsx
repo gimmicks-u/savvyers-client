@@ -43,7 +43,7 @@ const SplitText = React.forwardRef<HTMLParagraphElement, SplitTextProps>(
       onLetterAnimationComplete,
       preserveNewlines = true,
     },
-    forwardedRef
+    forwardedRef,
   ) => {
     const ref = useRef<HTMLParagraphElement>(null);
     const animationCompletedRef = useRef(false);
@@ -166,7 +166,7 @@ const SplitText = React.forwardRef<HTMLParagraphElement, SplitTextProps>(
         ? text.split('\n').map((line, idx, arr) => (
             <React.Fragment key={idx}>
               {line}
-              {idx < arr.length - 1 ? <br aria-hidden='true' /> : null}
+              {idx < arr.length - 1 ? <br aria-hidden="true" /> : null}
             </React.Fragment>
           ))
         : text;
@@ -191,7 +191,7 @@ const SplitText = React.forwardRef<HTMLParagraphElement, SplitTextProps>(
         {content}
       </p>
     );
-  }
+  },
 );
 
 export default SplitText;

@@ -1,6 +1,9 @@
 'use client';
 
-import { useComparisonStore, MAX_COMPARISON_ITEMS } from '@/store/comparisonStore';
+import {
+  useComparisonStore,
+  MAX_COMPARISON_ITEMS,
+} from '@/store/comparisonStore';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronRight, Trash2 } from 'lucide-react';
 import Image from 'next/image';
@@ -10,7 +13,8 @@ import { useEffect, useState } from 'react';
 
 export default function ComparisonBar() {
   const router = useRouter();
-  const { selectedFoods, removeFood, clearAll, getCount } = useComparisonStore();
+  const { selectedFoods, removeFood, clearAll, getCount } =
+    useComparisonStore();
   const [isClient, setIsClient] = useState(false);
   const [count, setCount] = useState(0);
 
@@ -88,7 +92,7 @@ export default function ComparisonBar() {
                           className="object-contain p-2"
                           sizes="80px"
                         />
-                        
+
                         {/* 제거 버튼 */}
                         <button
                           onClick={() => removeFood(food.id)}
@@ -98,23 +102,25 @@ export default function ComparisonBar() {
                           <X className="w-3 h-3 text-white" />
                         </button>
                       </div>
-                      
+
                       {/* 제품명 툴팁 (호버 시) */}
                       <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                         {food.name}
                       </div>
                     </motion.div>
                   ))}
-                  
+
                   {/* 빈 슬롯 표시 */}
-                  {Array.from({ length: MAX_COMPARISON_ITEMS - count }).map((_, index) => (
-                    <div
-                      key={`empty-${index}`}
-                      className="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center"
-                    >
-                      <span className="text-2xl text-gray-400">+</span>
-                    </div>
-                  ))}
+                  {Array.from({ length: MAX_COMPARISON_ITEMS - count }).map(
+                    (_, index) => (
+                      <div
+                        key={`empty-${index}`}
+                        className="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center"
+                      >
+                        <span className="text-2xl text-gray-400">+</span>
+                      </div>
+                    ),
+                  )}
                 </div>
               </div>
 
@@ -129,7 +135,7 @@ export default function ComparisonBar() {
                   <Trash2 className="w-4 h-4" />
                   <span className="hidden sm:inline">전체 삭제</span>
                 </button>
-                
+
                 {/* 비교하기 버튼 */}
                 <button
                   onClick={handleCompare}

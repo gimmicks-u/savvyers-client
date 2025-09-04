@@ -35,52 +35,75 @@ export default function RadarChartContent({ foods }: RadarChartContentProps) {
   const radarData = [
     {
       nutrient: '칼로리',
-      ...foods.reduce((acc, food, index) => ({
-        ...acc,
-        [food.name]: (food.nutrition.calories / maxValues.칼로리) * 100,
-      }), {}),
+      ...foods.reduce(
+        (acc, food, index) => ({
+          ...acc,
+          [food.name]: (food.nutrition.calories / maxValues.칼로리) * 100,
+        }),
+        {},
+      ),
     },
     {
       nutrient: '탄수화물',
-      ...foods.reduce((acc, food, index) => ({
-        ...acc,
-        [food.name]: (food.nutrition.carbohydrates / maxValues.탄수화물) * 100,
-      }), {}),
+      ...foods.reduce(
+        (acc, food, index) => ({
+          ...acc,
+          [food.name]:
+            (food.nutrition.carbohydrates / maxValues.탄수화물) * 100,
+        }),
+        {},
+      ),
     },
     {
       nutrient: '단백질',
-      ...foods.reduce((acc, food, index) => ({
-        ...acc,
-        [food.name]: (food.nutrition.protein / maxValues.단백질) * 100,
-      }), {}),
+      ...foods.reduce(
+        (acc, food, index) => ({
+          ...acc,
+          [food.name]: (food.nutrition.protein / maxValues.단백질) * 100,
+        }),
+        {},
+      ),
     },
     {
       nutrient: '지방',
-      ...foods.reduce((acc, food, index) => ({
-        ...acc,
-        [food.name]: (food.nutrition.fat / maxValues.지방) * 100,
-      }), {}),
+      ...foods.reduce(
+        (acc, food, index) => ({
+          ...acc,
+          [food.name]: (food.nutrition.fat / maxValues.지방) * 100,
+        }),
+        {},
+      ),
     },
     {
       nutrient: '당류',
-      ...foods.reduce((acc, food, index) => ({
-        ...acc,
-        [food.name]: (food.nutrition.sugar / maxValues.당류) * 100,
-      }), {}),
+      ...foods.reduce(
+        (acc, food, index) => ({
+          ...acc,
+          [food.name]: (food.nutrition.sugar / maxValues.당류) * 100,
+        }),
+        {},
+      ),
     },
     {
       nutrient: '나트륨',
-      ...foods.reduce((acc, food, index) => ({
-        ...acc,
-        [food.name]: (food.nutrition.sodium / maxValues.나트륨) * 100,
-      }), {}),
+      ...foods.reduce(
+        (acc, food, index) => ({
+          ...acc,
+          [food.name]: (food.nutrition.sodium / maxValues.나트륨) * 100,
+        }),
+        {},
+      ),
     },
     {
       nutrient: '콜레스테롤',
-      ...foods.reduce((acc, food, index) => ({
-        ...acc,
-        [food.name]: (food.nutrition.cholesterol / maxValues.콜레스테롤) * 100,
-      }), {}),
+      ...foods.reduce(
+        (acc, food, index) => ({
+          ...acc,
+          [food.name]:
+            (food.nutrition.cholesterol / maxValues.콜레스테롤) * 100,
+        }),
+        {},
+      ),
     },
   ];
 
@@ -89,27 +112,30 @@ export default function RadarChartContent({ foods }: RadarChartContentProps) {
     if (active && payload && payload.length) {
       const nutrientKey = label as keyof typeof maxValues;
       const maxValue = maxValues[nutrientKey];
-      
+
       return (
         <div className="bg-white p-3 rounded-lg shadow-lg border border-gray-200">
           <p className="font-semibold text-gray-900 mb-2">{label}</p>
           {payload.map((entry: any, index: number) => {
-            const food = foods.find(f => f.name === entry.dataKey);
+            const food = foods.find((f) => f.name === entry.dataKey);
             if (!food) return null;
-            
+
             // 실제 값 계산
             const actualValue = (entry.value / 100) * maxValue;
             let displayValue = actualValue.toFixed(1);
             let unit = 'g';
-            
+
             if (nutrientKey === '칼로리') {
               unit = 'kcal';
               displayValue = actualValue.toFixed(0);
-            } else if (nutrientKey === '나트륨' || nutrientKey === '콜레스테롤') {
+            } else if (
+              nutrientKey === '나트륨' ||
+              nutrientKey === '콜레스테롤'
+            ) {
               unit = 'mg';
               displayValue = actualValue.toFixed(0);
             }
-            
+
             return (
               <div key={entry.dataKey} className="flex items-center gap-2">
                 <div
@@ -118,7 +144,8 @@ export default function RadarChartContent({ foods }: RadarChartContentProps) {
                 />
                 <span className="text-sm text-gray-600">{entry.dataKey}:</span>
                 <span className="text-sm font-medium text-gray-900">
-                  {displayValue}{unit}
+                  {displayValue}
+                  {unit}
                 </span>
               </div>
             );
@@ -132,7 +159,7 @@ export default function RadarChartContent({ foods }: RadarChartContentProps) {
   // 커스텀 범례 컴포넌트
   const CustomLegend = (props: any) => {
     const { payload } = props;
-    
+
     return (
       <div className="flex flex-wrap justify-center gap-4 mt-4">
         {payload.map((entry: any, index: number) => (
@@ -152,7 +179,7 @@ export default function RadarChartContent({ foods }: RadarChartContentProps) {
     <div className="w-full h-full">
       <ResponsiveContainer width="100%" height={400}>
         <RadarChart data={radarData}>
-          <PolarGrid 
+          <PolarGrid
             gridType="polygon"
             radialLines={true}
             strokeDasharray="3 3"
@@ -170,7 +197,7 @@ export default function RadarChartContent({ foods }: RadarChartContentProps) {
             tickCount={5}
             axisLine={false}
           />
-          
+
           {foods.map((food, index) => (
             <Radar
               key={food.id}
@@ -182,7 +209,7 @@ export default function RadarChartContent({ foods }: RadarChartContentProps) {
               strokeWidth={2}
             />
           ))}
-          
+
           <Tooltip content={<CustomTooltip />} />
           <Legend content={<CustomLegend />} />
         </RadarChart>

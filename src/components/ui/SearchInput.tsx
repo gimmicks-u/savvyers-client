@@ -43,17 +43,17 @@ export default function SearchInput({
         return (
           <div className={wrapperClasses}>
             <Search
-              className='w-5 h-5 sm:w-6 sm:h-6 text-gray-500 mr-3 sm:mr-4 flex-shrink-0'
-              aria-hidden='true'
+              className="w-5 h-5 sm:w-6 sm:h-6 text-gray-500 mr-3 sm:mr-4 flex-shrink-0"
+              aria-hidden="true"
             />
 
             <input
-              type='text'
+              type="text"
               value={query}
               onChange={handleInputChange}
               placeholder={placeholder}
-              className='flex-1 bg-transparent border-none outline-none text-gray-900 placeholder-gray-500 text-base sm:text-lg font-medium'
-              aria-label='가공식품 검색'
+              className="flex-1 bg-transparent border-none outline-none text-gray-900 placeholder-gray-500 text-base sm:text-lg font-medium"
+              aria-label="가공식품 검색"
             />
           </div>
         );

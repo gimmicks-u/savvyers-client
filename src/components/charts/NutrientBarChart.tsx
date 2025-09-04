@@ -16,7 +16,14 @@ import { useEffect, useState } from 'react';
 
 interface NutrientBarChartProps {
   foods: Food[];
-  nutrient: 'calories' | 'carbohydrates' | 'protein' | 'fat' | 'sugar' | 'sodium' | 'cholesterol';
+  nutrient:
+    | 'calories'
+    | 'carbohydrates'
+    | 'protein'
+    | 'fat'
+    | 'sugar'
+    | 'sodium'
+    | 'cholesterol';
   title: string;
   unit: string;
 }
@@ -24,7 +31,12 @@ interface NutrientBarChartProps {
 // 차트 색상 팔레트 (레이더 차트와 동일)
 const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444'];
 
-export default function NutrientBarChart({ foods, nutrient, title, unit }: NutrientBarChartProps) {
+export default function NutrientBarChart({
+  foods,
+  nutrient,
+  title,
+  unit,
+}: NutrientBarChartProps) {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -43,7 +55,7 @@ export default function NutrientBarChart({ foods, nutrient, title, unit }: Nutri
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
-      
+
       return (
         <div className="bg-white p-3 rounded-lg shadow-lg border border-gray-200">
           <p className="font-semibold text-gray-900">{data.name}</p>
@@ -54,7 +66,8 @@ export default function NutrientBarChart({ foods, nutrient, title, unit }: Nutri
               style={{ backgroundColor: data.color }}
             />
             <span className="text-sm font-medium text-gray-900">
-              {data.value.toFixed(1)}{unit}
+              {data.value.toFixed(1)}
+              {unit}
             </span>
           </div>
         </div>
@@ -67,19 +80,13 @@ export default function NutrientBarChart({ foods, nutrient, title, unit }: Nutri
   const CustomYAxisTick = (props: any) => {
     const { x, y, payload } = props;
     const maxLength = 15;
-    const text = payload.value.length > maxLength 
-      ? `${payload.value.substring(0, maxLength)}...` 
-      : payload.value;
-    
+    const text =
+      payload.value.length > maxLength
+        ? `${payload.value.substring(0, maxLength)}...`
+        : payload.value;
+
     return (
-      <text
-        x={x}
-        y={y}
-        dy={3}
-        textAnchor="end"
-        fill="#6B7280"
-        fontSize={12}
-      >
+      <text x={x} y={y} dy={3} textAnchor="end" fill="#6B7280" fontSize={12}>
         {text}
       </text>
     );
@@ -138,7 +145,7 @@ export default function NutrientBarChart({ foods, nutrient, title, unit }: Nutri
           </Bar>
         </BarChart>
       </ResponsiveContainer>
-      
+
       {/* 단위 표시 */}
       <div className="text-right mt-2">
         <span className="text-xs text-gray-500">단위: {unit}</span>
@@ -162,7 +169,10 @@ export function NutrientBarChartGroup({ foods }: { foods: Food[] }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {nutrients.map((nutrient) => (
-        <div key={nutrient.key} className="bg-white p-4 rounded-lg border border-gray-200">
+        <div
+          key={nutrient.key}
+          className="bg-white p-4 rounded-lg border border-gray-200"
+        >
           <NutrientBarChart
             foods={foods}
             nutrient={nutrient.key}
