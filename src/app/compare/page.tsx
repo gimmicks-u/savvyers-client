@@ -136,14 +136,17 @@ export default function ComparePage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* 네비게이션과 겹치지 않도록 상단 공간 확보 */}
+      <div className="h-[calc(theme(spacing.4)+theme(spacing.12))] sm:h-[calc(theme(spacing.4)+theme(spacing.14))]" aria-hidden="true" />
+
       {/* 헤더 */}
-      <div className="sticky top-0 z-40 bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div className="sticky top-[calc(theme(spacing.4)+theme(spacing.12))] sm:top-[calc(theme(spacing.4)+theme(spacing.14))] z-40 bg-transparent">
+        <div className="w-full max-w-4xl mx-auto px-4 py-2">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <button
                 onClick={() => router.back()}
-                className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
+                className="shrink-0 flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-gray-200 bg-white/40 backdrop-blur-md shadow-[4px_4px_12px_rgba(0,0,0,0.15)] text-gray-700 hover:bg-white/50 transition-all"
               >
                 <ArrowLeft className="w-5 h-5" />
                 <span className="font-medium">돌아가기</span>
