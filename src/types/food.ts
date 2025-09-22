@@ -17,7 +17,7 @@ export interface Food {
   name: string; // 제품명
   brand: string; // 브랜드/제조사
   category: string; // 카테고리 (예: 닭가슴살, 시리얼, 요거트 등)
-  image: string; // 제품 이미지 URL
+  image?: string; // 제품 이미지 URL (없을 수 있음)
   nutrition: NutritionalInfo; // 영양성분 정보
   price?: number; // 가격 (옵션)
   purchaseUrl?: string; // 구매 링크 (옵션)

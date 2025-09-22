@@ -2,7 +2,6 @@
 
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useEffect, useState, Suspense } from 'react';
-import { searchFoods } from '@/data/mockFoods';
 import { Food } from '@/types/food';
 import FoodCard from '@/components/FoodCard';
 import ComparisonBar from '@/components/ComparisonBar';
@@ -10,30 +9,29 @@ import SearchInput from '@/components/ui/SearchInput';
 import { motion } from 'framer-motion';
 import { Search } from 'lucide-react';
 import { useComparisonHydration } from '@/hooks/use-comparison';
+import { useSearchProducts } from '@/features/products/hooks';
 
 function SearchContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const query = searchParams.get('q') || '';
 
-  const [searchResults, setSearchResults] = useState<Food[]>([]);
   const [searchQuery, setSearchQuery] = useState(query);
-  const [isLoading, setIsLoading] = useState(true);
+
+  const { data, isPending } = useSearchProducts(
+    { keyword: searchQuery, page: 0, size: 24 },
+    Boolean(searchQuery),
+  );
+  const searchResults: Food[] = data?.items ?? [];
+  const totalCount = data?.total ?? 0;
 
   // Store hydration
   useComparisonHydration();
 
   useEffect(() => {
-    // 검색 실행 (실제로는 API 호출)
-    setIsLoading(true);
-    const timer = setTimeout(() => {
-      const results = searchFoods(searchQuery);
-      setSearchResults(results);
-      setIsLoading(false);
-    }, 300); // 디바운싱
-
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
+    // URL의 쿼리 파라미터 변화에 따른 내부 상태 동기화
+    setSearchQuery(query);
+  }, [query]);
 
   const handleSearch = (newQuery: string) => {
     setSearchQuery(newQuery);
@@ -76,14 +74,14 @@ function SearchContent() {
             <h1 className="text-2xl font-bold text-gray-900">
               "{searchQuery}" 검색 결과
               <span className="ml-2 text-lg font-normal text-gray-500">
-                ({searchResults.length}개)
+                ({totalCount}개)
               </span>
             </h1>
           )}
         </div>
 
         {/* 검색 결과 그리드 */}
-        {isLoading ? (
+        {isPending ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {Array.from({ length: 8 }).map((_, index) => (
               <div
@@ -119,7 +117,7 @@ function SearchContent() {
               </motion.div>
             ))}
           </motion.div>
-        ) : (
+        ) : searchQuery ? (
           <div className="flex flex-col items-center justify-center py-20">
             <Search className="w-16 h-16 text-gray-300 mb-4" />
             <h3 className="text-xl font-semibold text-gray-900 mb-2">
@@ -131,7 +129,7 @@ function SearchContent() {
               카테고리를 변경해보세요
             </p>
           </div>
-        )}
+        ) : null}
 
         {/* 하단 여백 (ComparisonBar를 위한 공간) */}
         <div className="h-24" />

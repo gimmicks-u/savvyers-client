@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { getFoodById, searchFoods } from '@/data/mockFoods';
 import { Food } from '@/types/food';
 import { useComparisonStore } from '@/store/comparisonStore';
 import ComparisonBar from '@/components/ComparisonBar';
@@ -13,6 +12,8 @@ import { ArrowLeft, Plus, Check, ExternalLink, Scale } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { toast } from '@/hooks/use-toast';
 import { useComparisonHydration } from '@/hooks/use-comparison';
+import { useProduct } from '@/features/products/hooks';
+import { searchProducts } from '@/features/products/api';
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -21,7 +22,7 @@ export default function ProductDetailPage() {
 
   const [product, setProduct] = useState<Food | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Food[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const { data, isPending, isError } = useProduct(productId);
   const [mounted, setMounted] = useState(false);
 
   const { addFood, removeFood, isSelected, isFull } = useComparisonStore();
@@ -41,32 +42,20 @@ export default function ProductDetailPage() {
   }, [mounted, product, isSelected]);
 
   useEffect(() => {
-    // 제품 정보 로드
-    const loadProduct = () => {
-      setIsLoading(true);
-      const foundProduct = getFoodById(productId);
-
-      if (foundProduct) {
-        setProduct(foundProduct);
-        // 같은 카테고리의 관련 제품 로드
-        const related = searchFoods(foundProduct.category)
-          .filter((p) => p.id !== foundProduct.id)
-          .slice(0, 4);
-        setRelatedProducts(related);
-      } else {
-        toast({
-          title: '제품을 찾을 수 없습니다',
-          description: '검색 페이지로 이동합니다',
-          variant: 'destructive',
+    if (data) {
+      setProduct(data);
+      // 관련 제품: 제품명 키워드 기반 간단 추천 (카테고리 서버 정보가 없어 대체)
+      const keyword = data.name.split(/\s+/)[0] ?? data.brand;
+      searchProducts({ keyword, page: 0, size: 4 })
+        .then((res) => {
+          const related = res.items.filter((p) => p.id !== data.id).slice(0, 4);
+          setRelatedProducts(related);
+        })
+        .catch(() => {
+          setRelatedProducts([]);
         });
-        router.push('/search');
-      }
-
-      setIsLoading(false);
-    };
-
-    loadProduct();
-  }, [productId, router]);
+    }
+  }, [data]);
 
   const handleCompareClick = () => {
     if (!product) return;
@@ -107,12 +96,31 @@ export default function ProductDetailPage() {
     router.push(`/search?q=${encodeURIComponent(query)}`);
   };
 
-  if (isLoading || !product) {
+  if (isPending) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-gray-500">제품 정보 로딩 중...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (isError || !product) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <p className="text-gray-900 font-semibold mb-2">
+            제품을 찾을 수 없습니다
+          </p>
+          <p className="text-gray-500 mb-4">잠시 후 다시 시도해주세요.</p>
+          <button
+            onClick={() => router.back()}
+            className="px-4 py-2 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors"
+          >
+            돌아가기
+          </button>
         </div>
       </div>
     );
@@ -163,13 +171,19 @@ export default function ProductDetailPage() {
               {/* 왼쪽: 이미지 */}
               <div className="flex justify-center">
                 <div className="relative w-64 h-64 sm:w-80 sm:h-80 bg-gray-50 rounded-lg overflow-hidden">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    className="object-contain p-4"
-                    sizes="320px"
-                  />
+                  {product.image ? (
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      className="object-contain p-4"
+                      sizes="320px"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-sm text-gray-400">
+                      이미지 없음
+                    </div>
+                  )}
                 </div>
               </div>
 

@@ -77,15 +77,21 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
 
       {/* 이미지 영역 */}
       <div className="relative h-48 bg-gray-50 flex items-center justify-center overflow-hidden">
-        <div className="relative w-32 h-32">
-          <Image
-            src={food.image}
-            alt={food.name}
-            fill
-            className="object-contain"
-            sizes="128px"
-          />
-        </div>
+        {food.image ? (
+          <div className="relative w-32 h-32">
+            <Image
+              src={food.image}
+              alt={food.name}
+              fill
+              className="object-contain"
+              sizes="128px"
+            />
+          </div>
+        ) : (
+          <div className="relative w-32 h-32 flex items-center justify-center text-gray-400 text-sm">
+            이미지 없음
+          </div>
+        )}
       </div>
 
       {/* 정보 영역 */}

@@ -51,13 +51,19 @@ export default function ComparisonTable({ foods }: ComparisonTableProps) {
               <td key={food.id} className="px-4 py-4">
                 <div className="flex flex-col items-center gap-2">
                   <div className="relative w-20 h-20">
-                    <Image
-                      src={food.image}
-                      alt={food.name}
-                      fill
-                      className="object-contain"
-                      sizes="80px"
-                    />
+                    {food.image ? (
+                      <Image
+                        src={food.image}
+                        alt={food.name}
+                        fill
+                        className="object-contain"
+                        sizes="80px"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center text-[10px] text-gray-400">
+                        이미지 없음
+                      </div>
+                    )}
                   </div>
                   <div className="text-center">
                     <p className="text-xs text-gray-600 font-medium">

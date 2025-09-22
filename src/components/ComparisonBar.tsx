@@ -85,13 +85,19 @@ export default function ComparisonBar() {
                       className="relative flex-shrink-0 group"
                     >
                       <div className="relative w-16 h-16 sm:w-20 sm:h-20 bg-gray-50 rounded-lg overflow-hidden border border-gray-200 group-hover:border-gray-300 transition-colors">
-                        <Image
-                          src={food.image}
-                          alt={food.name}
-                          fill
-                          className="object-contain p-2"
-                          sizes="80px"
-                        />
+                        {food.image ? (
+                          <Image
+                            src={food.image}
+                            alt={food.name}
+                            fill
+                            className="object-contain p-2"
+                            sizes="80px"
+                          />
+                        ) : (
+                          <div className="absolute inset-0 flex items-center justify-center text-[10px] text-gray-400">
+                            이미지 없음
+                          </div>
+                        )}
 
                         {/* 제거 버튼 */}
                         <button
