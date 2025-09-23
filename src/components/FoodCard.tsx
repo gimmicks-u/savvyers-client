@@ -69,95 +69,98 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
       onClick={onClick}
     >
       {/* 통일된 가로 레이아웃 */}
-      <div className="p-4 flex gap-4">
-        {/* 정보 영역 */}
-        <div className="flex-1 min-w-0 space-y-2">
-          {/* 브랜드 & 카테고리 */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-gray-500 truncate">
-              {food.brand}
-            </span>
-            <span className="text-xs text-gray-400">•</span>
-            <span className="text-xs text-gray-500 truncate">
-              {food.category}
-            </span>
-          </div>
+      <div className="p-4">
+        {/* 상단: 텍스트 정보 + (선택) 이미지 */}
+        <div className="flex gap-4">
+          {/* 정보 영역 */}
+          <div className="flex-1 min-w-0 space-y-2">
+            {/* 브랜드 & 카테고리 */}
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-medium text-gray-500 truncate">
+                {food.brand}
+              </span>
+              <span className="text-xs text-gray-400">•</span>
+              <span className="text-xs text-gray-500 truncate">
+                {food.category}
+              </span>
+            </div>
 
-          {/* 제품명 */}
-          <h3 className="font-bold text-gray-900 leading-tight line-clamp-2 text-sm">
-            {food.name}
-          </h3>
+            {/* 제품명 */}
+            <h3 className="font-bold text-gray-900 leading-tight line-clamp-2 text-sm">
+              {food.name}
+            </h3>
 
-          {/* 주요 영양 정보 - 4개 항목, 줄바꿈 방지 */}
-          <div className="grid grid-cols-4 gap-1 pt-2">
-            <div className="text-center min-w-0">
-              <p className="text-xs text-gray-500 truncate">칼로리</p>
-              <p className="text-xs font-semibold text-gray-900 truncate">
-                {food.nutrition.calories}
-                <span className="text-xs font-normal">kcal</span>
-              </p>
-            </div>
-            <div className="text-center min-w-0">
-              <p className="text-xs text-gray-500 truncate">단백질</p>
-              <p className="text-xs font-semibold text-gray-900 truncate">
-                {food.nutrition.protein}
-                <span className="text-xs font-normal">g</span>
-              </p>
-            </div>
-            <div className="text-center min-w-0">
-              <p className="text-xs text-gray-500 truncate">탄수화물</p>
-              <p className="text-xs font-semibold text-gray-900 truncate">
-                {food.nutrition.carbohydrates}
-                <span className="text-xs font-normal">g</span>
-              </p>
-            </div>
-            <div className="text-center min-w-0">
-              <p className="text-xs text-gray-500 truncate">나트륨</p>
-              <p className="text-xs font-semibold text-gray-900 truncate">
-                {food.nutrition.sodium}
-                <span className="text-xs font-normal">mg</span>
-              </p>
-            </div>
-          </div>
-
-          {/* 가격 & 비교하기 버튼 */}
-          <div className="flex items-center pt-2 border-t border-gray-100">
-            <div className="flex-1">
-              {food.price && (
-                <p className="font-bold text-base text-gray-900 truncate">
-                  {food.price.toLocaleString()}원
+            {/* 주요 영양 정보 - 4개 항목, 줄바꿈 방지 */}
+            <div className="grid grid-cols-4 gap-1 pt-2">
+              <div className="text-center min-w-0">
+                <p className="text-xs text-gray-500 truncate">칼로리</p>
+                <p className="text-xs font-semibold text-gray-900 truncate">
+                  {food.nutrition.calories}
+                  <span className="text-xs font-normal">kcal</span>
                 </p>
-              )}
+              </div>
+              <div className="text-center min-w-0">
+                <p className="text-xs text-gray-500 truncate">단백질</p>
+                <p className="text-xs font-semibold text-gray-900 truncate">
+                  {food.nutrition.protein}
+                  <span className="text-xs font-normal">g</span>
+                </p>
+              </div>
+              <div className="text-center min-w-0">
+                <p className="text-xs text-gray-500 truncate">탄수화물</p>
+                <p className="text-xs font-semibold text-gray-900 truncate">
+                  {food.nutrition.carbohydrates}
+                  <span className="text-xs font-normal">g</span>
+                </p>
+              </div>
+              <div className="text-center min-w-0">
+                <p className="text-xs text-gray-500 truncate">나트륨</p>
+                <p className="text-xs font-semibold text-gray-900 truncate">
+                  {food.nutrition.sodium}
+                  <span className="text-xs font-normal">mg</span>
+                </p>
+              </div>
             </div>
-
-            <button
-              onClick={handleCompareClick}
-              className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 shrink-0 ml-2 ${
-                mounted && selected
-                  ? 'bg-blue-500 text-white hover:bg-blue-600'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              <Plus className="w-3 h-3" />
-              <span>{mounted && selected ? '선택됨' : '비교하기'}</span>
-            </button>
           </div>
+
+          {/* 이미지 영역 - 이미지가 있을 때만 오른쪽에 표시 */}
+          {food.image && (
+            <div className="shrink-0 w-16 h-16 bg-gray-50 rounded-lg flex items-center justify-center">
+              <div className="relative w-14 h-14">
+                <Image
+                  src={food.image}
+                  alt={food.name}
+                  fill
+                  className="object-contain rounded"
+                  sizes="56px"
+                />
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* 이미지 영역 - 이미지가 있을 때만 오른쪽에 표시 */}
-        {food.image && (
-          <div className="shrink-0 w-16 h-16 bg-gray-50 rounded-lg flex items-center justify-center">
-            <div className="relative w-14 h-14">
-              <Image
-                src={food.image}
-                alt={food.name}
-                fill
-                className="object-contain rounded"
-                sizes="56px"
-              />
-            </div>
+        {/* 하단 전체 구분선 + 좌측 가격, 우측 버튼 정렬 */}
+        <div className="flex items-center pt-3 mt-2 border-t border-gray-100">
+          <div className="flex-1">
+            {food.price && (
+              <p className="font-bold text-base text-gray-900 truncate">
+                {food.price.toLocaleString()}원
+              </p>
+            )}
           </div>
-        )}
+
+          <button
+            onClick={handleCompareClick}
+            className={`ml-auto flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 shrink-0 ${
+              mounted && selected
+                ? 'bg-blue-500 text-white hover:bg-blue-600'
+                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+            }`}
+          >
+            <Plus className="w-3 h-3" />
+            <span>{mounted && selected ? '선택됨' : '비교하기'}</span>
+          </button>
+        </div>
       </div>
     </motion.div>
   );
