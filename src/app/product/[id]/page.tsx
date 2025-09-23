@@ -14,6 +14,7 @@ import { toast } from '@/hooks/use-toast';
 import { useComparisonHydration } from '@/hooks/use-comparison';
 import { useProduct } from '@/features/products/hooks';
 import { searchProducts } from '@/features/products/api';
+import { getCategoryIcon } from '@/lib/categoryIcons';
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -167,51 +168,142 @@ export default function ProductDetailPage() {
         >
           {/* 제품 기본 정보 */}
           <div className="p-6 lg:p-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {/* 왼쪽: 이미지 */}
-              <div className="flex justify-center">
-                <div className="relative w-64 h-64 sm:w-80 sm:h-80 bg-gray-50 rounded-lg overflow-hidden">
-                  {product.image ? (
+            {product.image ? (
+              // 이미지가 있는 경우: 기존 2-column 레이아웃 (공간 최적화)
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* 왼쪽: 이미지 */}
+                <div className="flex justify-center">
+                  <div className="relative w-48 h-48 sm:w-64 sm:h-64 bg-gray-50 rounded-lg overflow-hidden">
                     <Image
                       src={product.image}
                       alt={product.name}
                       fill
                       className="object-contain p-4"
-                      sizes="320px"
+                      sizes="256px"
                     />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center text-sm text-gray-400">
-                      이미지 없음
-                    </div>
-                  )}
+                  </div>
                 </div>
-              </div>
 
-              {/* 오른쪽: 제품 정보 */}
-              <div className="space-y-6">
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">
-                      {product.category}
-                    </span>
-                    <span className="text-gray-500 text-sm">
-                      {product.brand}
-                    </span>
+                {/* 오른쪽: 제품 정보 */}
+                <div className="space-y-6">
+                  <div>
+                    <div className="flex items-center gap-3 mb-2">
+                      <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">
+                        {product.category}
+                      </span>
+                      <span className="text-gray-500 text-sm">
+                        {product.brand}
+                      </span>
+                    </div>
+
+                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+                      {product.name}
+                    </h1>
+
+                    {product.description && (
+                      <p className="text-gray-600 mb-4">
+                        {product.description}
+                      </p>
+                    )}
+
+                    {product.price && (
+                      <div className="text-3xl font-bold text-blue-600 mb-6">
+                        {product.price.toLocaleString()}원
+                      </div>
+                    )}
                   </div>
 
-                  <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
-                    {product.name}
-                  </h1>
+                  {/* 액션 버튼들 */}
+                  <div className="flex gap-3">
+                    <button
+                      onClick={handleCompareClick}
+                      className={`flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-200 ${
+                        selected
+                          ? 'bg-blue-500 text-white hover:bg-blue-600'
+                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                      }`}
+                    >
+                      {selected ? (
+                        <>
+                          <Check className="w-5 h-5" />
+                          <span>비교 목록에 추가됨</span>
+                        </>
+                      ) : (
+                        <>
+                          <Scale className="w-5 h-5" />
+                          <span>비교하기</span>
+                        </>
+                      )}
+                    </button>
 
-                  {product.description && (
-                    <p className="text-gray-600 mb-4">{product.description}</p>
-                  )}
+                    {product.purchaseUrl && (
+                      <button
+                        onClick={handlePurchase}
+                        className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-blue-500 text-white rounded-full font-medium hover:bg-blue-600 transition-colors"
+                      >
+                        <span>구매하기</span>
+                        <ExternalLink className="w-5 h-5" />
+                      </button>
+                    )}
+                  </div>
 
-                  {product.price && (
-                    <div className="text-3xl font-bold text-blue-600 mb-6">
-                      {product.price.toLocaleString()}원
+                  {/* 용량 정보 */}
+                  <div className="grid grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
+                    <div>
+                      <p className="text-sm text-gray-500 mb-1">총 용량</p>
+                      <p className="font-semibold text-gray-900">
+                        {product.nutrition.totalSize}
+                      </p>
                     </div>
-                  )}
+                    <div>
+                      <p className="text-sm text-gray-500 mb-1">1회 제공량</p>
+                      <p className="font-semibold text-gray-900">
+                        {product.nutrition.servingSize}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              // 이미지가 없는 경우: 단일 컬럼으로 정보 중심 레이아웃
+              <div className="space-y-6">
+                {/* 상단: 제품 정보 및 카테고리 아이콘 */}
+                <div className="flex gap-6">
+                  {/* 카테고리 아이콘 */}
+                  <div className="shrink-0 w-16 h-16 bg-gray-50 rounded-xl flex items-center justify-center">
+                    {(() => {
+                      const CategoryIcon = getCategoryIcon(product.category);
+                      return <CategoryIcon className="w-8 h-8 text-gray-400" />;
+                    })()}
+                  </div>
+
+                  {/* 제품 정보 */}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">
+                        {product.category}
+                      </span>
+                      <span className="text-gray-500 text-sm">
+                        {product.brand}
+                      </span>
+                    </div>
+
+                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+                      {product.name}
+                    </h1>
+
+                    {product.description && (
+                      <p className="text-gray-600 mb-4">
+                        {product.description}
+                      </p>
+                    )}
+
+                    {product.price && (
+                      <div className="text-3xl font-bold text-blue-600">
+                        {product.price.toLocaleString()}원
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 {/* 액션 버튼들 */}
@@ -264,7 +356,7 @@ export default function ProductDetailPage() {
                   </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* 영양성분 정보 */}
@@ -347,7 +439,7 @@ export default function ProductDetailPage() {
               같은 카테고리 제품
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedProducts.map((food) => (
                 <FoodCard
                   key={food.id}

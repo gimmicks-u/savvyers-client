@@ -6,6 +6,9 @@ interface ComparisonStore {
   // 비교할 음식 목록 (최대 4개)
   selectedFoods: Food[];
 
+  // Drawer 표시 상태
+  isDrawerOpen: boolean;
+
   // 음식 추가 (최대 4개 제한)
   addFood: (food: Food) => boolean;
 
@@ -23,6 +26,15 @@ interface ComparisonStore {
 
   // 최대 선택 가능 여부 확인
   isFull: () => boolean;
+
+  // Drawer 토글
+  toggleDrawer: () => void;
+
+  // Drawer 열기
+  openDrawer: () => void;
+
+  // Drawer 닫기
+  closeDrawer: () => void;
 }
 
 const MAX_COMPARISON_ITEMS = 4;
@@ -32,6 +44,7 @@ export const useComparisonStore = create<ComparisonStore>()(
   persist(
     (set, get) => ({
       selectedFoods: [],
+      isDrawerOpen: true, // 기본값: 열린 상태
 
       addFood: (food: Food) => {
         const state = get();
@@ -74,11 +87,26 @@ export const useComparisonStore = create<ComparisonStore>()(
       isFull: () => {
         return get().selectedFoods.length >= MAX_COMPARISON_ITEMS;
       },
+
+      toggleDrawer: () => {
+        set((state) => ({ isDrawerOpen: !state.isDrawerOpen }));
+      },
+
+      openDrawer: () => {
+        set({ isDrawerOpen: true });
+      },
+
+      closeDrawer: () => {
+        set({ isDrawerOpen: false });
+      },
     }),
     {
       name: 'food-comparison-storage', // 로컬 스토리지 키 이름
       storage: createJSONStorage(() => localStorage), // 명시적 storage 설정
-      partialize: (state) => ({ selectedFoods: state.selectedFoods }), // 저장할 상태 지정
+      partialize: (state) => ({
+        selectedFoods: state.selectedFoods,
+        isDrawerOpen: state.isDrawerOpen,
+      }), // 저장할 상태 지정
       skipHydration: true, // hydration 문제 방지
     },
   ),

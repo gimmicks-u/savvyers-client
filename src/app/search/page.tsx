@@ -80,13 +80,13 @@ function SearchContent() {
           )}
         </div>
 
-        {/* 검색 결과 그리드 */}
+        {/* 검색 결과 그리드 - 3열 레이아웃 */}
         {isPending ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {Array.from({ length: 8 }).map((_, index) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {Array.from({ length: 6 }).map((_, index) => (
               <div
                 key={index}
-                className="bg-gray-100 rounded-xl h-96 animate-pulse"
+                className="bg-gray-100 rounded-xl h-32 animate-pulse"
               />
             ))}
           </div>
@@ -103,7 +103,7 @@ function SearchContent() {
                 },
               },
             }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
           >
             {searchResults.map((food) => (
               <motion.div
