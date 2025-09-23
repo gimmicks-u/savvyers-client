@@ -31,6 +31,7 @@ export function mapProductDTOToFood(dto: ProductDTO): Food {
     name: dto.foodNm,
     brand: dto.mfrNm,
     ...(image ? { image } : {}),
+    ...(dto.nutConSrtrQua ? { nutConSrtrQua: dto.nutConSrtrQua } : {}),
     nutrition: toNutrition(dto),
     // 비즈니스상 아직 가격/구매링크 없음
   } as Food;

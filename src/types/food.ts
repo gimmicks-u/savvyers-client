@@ -18,6 +18,8 @@ export interface Food {
   brand: string; // 브랜드/제조사
   image?: string; // 제품 이미지 URL (없을 수 있음)
   nutrition: NutritionalInfo; // 영양성분 정보
+  /** 영양성분함량기준량 (예: "100g", "1회 제공량 50g") */
+  nutConSrtrQua?: string;
   price?: number; // 가격 (옵션)
   purchaseUrl?: string; // 구매 링크 (옵션)
   description?: string; // 제품 설명 (옵션)

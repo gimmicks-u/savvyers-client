@@ -379,6 +379,12 @@ export default function ProductDetailPage() {
                 </div>
               ))}
             </div>
+
+            {product.nutConSrtrQua && (
+              <p className="mt-2 text-[11px] text-gray-400 text-right">
+                {`${product.nutConSrtrQua} 기준`}
+              </p>
+            )}
           </div>
         </motion.div>
 

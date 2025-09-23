@@ -19,6 +19,8 @@ export interface ProductDTO {
   chole: number; // mg
   sugar: number; // g
   mfrNm: string;
+  /** 영양성분함량기준량(예: "100g", "1회 제공량 50g") */
+  nutConSrtrQua?: string;
   haccpData: HaccpDataDTO | null;
 }
 

@@ -71,11 +71,16 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
         <div className="flex gap-4">
           {/* 정보 영역 */}
           <div className="flex-1 min-w-0 space-y-2">
-            {/* 브랜드 */}
+            {/* 브랜드 + 기준 문구(오른쪽 정렬, 이미지가 있으면 이미지 왼쪽) */}
             <div className="flex items-center gap-2">
               <span className="text-xs font-medium text-gray-500 truncate">
                 {food.brand}
               </span>
+              {food.nutConSrtrQua && (
+                <span className="ml-auto text-[10px] text-gray-400 text-right">
+                  {`${food.nutConSrtrQua} 기준`}
+                </span>
+              )}
             </div>
 
             {/* 제품명 */}
