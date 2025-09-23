@@ -40,6 +40,13 @@ function SearchContent() {
     setSearchQuery(query);
   }, [query]);
 
+  useEffect(() => {
+    // 페이지 변경 시 상단으로 스크롤 (모바일 체감 개선)
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [pageParam]);
+
   const handleSearch = (newQuery: string) => {
     setSearchQuery(newQuery);
     // 새 검색 시 1페이지로 이동. size 유지
@@ -150,22 +157,18 @@ function SearchContent() {
 
         {/* 페이지네이션 */}
         {searchQuery && totalPages > 0 && (
-          <div className="mt-8 flex items-center justify-between">
-            <p className="text-sm text-gray-500">
-              총 {totalCount.toLocaleString()}개 · {currentPage}/{totalPages}{' '}
-              페이지
-            </p>
-            <div className="flex items-center gap-2">
+          <div className="mt-8">
+            <div className="flex items-center justify-end gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={handlePrev}
-                disabled={isPending || currentPage <= 1}
+                disabled={currentPage <= 1}
                 aria-label="이전 페이지"
               >
                 이전
               </Button>
-              <div className="hidden sm:flex items-center gap-1">
+              <div className="flex items-center gap-1">
                 {(() => {
                   const windowSize = 5;
                   const half = Math.floor(windowSize / 2);
@@ -188,7 +191,6 @@ function SearchContent() {
                         key={pageNum}
                         variant={isActive ? 'default' : 'outline'}
                         size="sm"
-                        disabled={isPending}
                         onClick={() => goToPage(pageNum)}
                         aria-current={isActive ? 'page' : undefined}
                         aria-label={`${pageNum} 페이지로 이동`}
@@ -203,12 +205,16 @@ function SearchContent() {
                 variant="outline"
                 size="sm"
                 onClick={handleNext}
-                disabled={isPending || currentPage >= totalPages}
+                disabled={currentPage >= totalPages}
                 aria-label="다음 페이지"
               >
                 다음
               </Button>
             </div>
+            <p className="mt-2 text-sm text-gray-500 text-right">
+              총 {totalCount.toLocaleString()}개 · {currentPage}/{totalPages}{' '}
+              페이지
+            </p>
           </div>
         )}
 
