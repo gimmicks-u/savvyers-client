@@ -3,7 +3,7 @@
 import { Food } from '@/types/food';
 import { useComparisonStore } from '@/store/comparisonStore';
 import { motion } from 'framer-motion';
-import { Check, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
 import { useEffect, useState } from 'react';
@@ -16,18 +16,14 @@ interface FoodCardProps {
 
 export default function FoodCard({ food, onClick }: FoodCardProps) {
   const { addFood, removeFood, isSelected, isFull } = useComparisonStore();
-  const [selected, setSelected] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  useEffect(() => {
-    if (mounted) {
-      setSelected(isSelected(food.id));
-    }
-  }, [mounted, isSelected, food.id]);
+  // 마운트된 상태에서 직접 store의 isSelected 사용
+  const selected = mounted ? isSelected(food.id) : false;
 
   const handleCompareClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -72,13 +68,6 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
       }`}
       onClick={onClick}
     >
-      {/* 선택된 상태 표시 */}
-      {mounted && selected && (
-        <div className="absolute top-3 right-3 z-10 bg-blue-500 rounded-full p-1.5">
-          <Check className="w-4 h-4 text-white" />
-        </div>
-      )}
-
       {/* 통일된 가로 레이아웃 */}
       <div className="p-4 flex gap-4">
         {/* 정보 영역 */}
@@ -149,31 +138,22 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
-              {mounted && selected ? (
-                <>
-                  <Check className="w-3 h-3" />
-                  <span>선택됨</span>
-                </>
-              ) : (
-                <>
-                  <Plus className="w-3 h-3" />
-                  <span>비교하기</span>
-                </>
-              )}
+              <Plus className="w-3 h-3" />
+              <span>{mounted && selected ? '선택됨' : '비교하기'}</span>
             </button>
           </div>
         </div>
 
         {/* 이미지 영역 - 이미지가 있을 때만 오른쪽에 표시 */}
         {food.image && (
-          <div className="shrink-0 w-12 h-12 bg-gray-50 rounded-lg flex items-center justify-center">
-            <div className="relative w-10 h-10">
+          <div className="shrink-0 w-16 h-16 bg-gray-50 rounded-lg flex items-center justify-center">
+            <div className="relative w-14 h-14">
               <Image
                 src={food.image}
                 alt={food.name}
                 fill
                 className="object-contain rounded"
-                sizes="40px"
+                sizes="56px"
               />
             </div>
           </div>
