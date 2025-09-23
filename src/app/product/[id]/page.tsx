@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { getFoodById, searchFoods } from '@/data/mockFoods';
 import { Food } from '@/types/food';
 import { useComparisonStore } from '@/store/comparisonStore';
 import ComparisonBar from '@/components/ComparisonBar';
@@ -13,6 +12,9 @@ import { ArrowLeft, Plus, Check, ExternalLink, Scale } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { toast } from '@/hooks/use-toast';
 import { useComparisonHydration } from '@/hooks/use-comparison';
+import { useProduct } from '@/features/products/hooks';
+import { searchProducts } from '@/features/products/api';
+// 카테고리 아이콘 사용 제거
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -21,7 +23,7 @@ export default function ProductDetailPage() {
 
   const [product, setProduct] = useState<Food | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Food[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const { data, isPending, isError } = useProduct(productId);
   const [mounted, setMounted] = useState(false);
 
   const { addFood, removeFood, isSelected, isFull } = useComparisonStore();
@@ -41,32 +43,20 @@ export default function ProductDetailPage() {
   }, [mounted, product, isSelected]);
 
   useEffect(() => {
-    // 제품 정보 로드
-    const loadProduct = () => {
-      setIsLoading(true);
-      const foundProduct = getFoodById(productId);
-
-      if (foundProduct) {
-        setProduct(foundProduct);
-        // 같은 카테고리의 관련 제품 로드
-        const related = searchFoods(foundProduct.category)
-          .filter((p) => p.id !== foundProduct.id)
-          .slice(0, 4);
-        setRelatedProducts(related);
-      } else {
-        toast({
-          title: '제품을 찾을 수 없습니다',
-          description: '검색 페이지로 이동합니다',
-          variant: 'destructive',
+    if (data) {
+      setProduct(data);
+      // 관련 제품: 제품명 키워드 기반 간단 추천
+      const keyword = data.name.split(/\s+/)[0] ?? data.brand;
+      searchProducts({ keyword, page: 0, size: 4 })
+        .then((res) => {
+          const related = res.items.filter((p) => p.id !== data.id).slice(0, 4);
+          setRelatedProducts(related);
+        })
+        .catch(() => {
+          setRelatedProducts([]);
         });
-        router.push('/search');
-      }
-
-      setIsLoading(false);
-    };
-
-    loadProduct();
-  }, [productId, router]);
+    }
+  }, [data]);
 
   const handleCompareClick = () => {
     if (!product) return;
@@ -77,6 +67,7 @@ export default function ProductDetailPage() {
         title: '비교 목록에서 제거되었습니다',
         description: product.name,
       });
+      setSelected(false);
     } else {
       if (isFull()) {
         toast({
@@ -93,6 +84,7 @@ export default function ProductDetailPage() {
           title: '비교 목록에 추가되었습니다',
           description: product.name,
         });
+        setSelected(true);
       }
     }
   };
@@ -107,12 +99,31 @@ export default function ProductDetailPage() {
     router.push(`/search?q=${encodeURIComponent(query)}`);
   };
 
-  if (isLoading || !product) {
+  if (isPending) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-gray-500">제품 정보 로딩 중...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (isError || !product) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <p className="text-gray-900 font-semibold mb-2">
+            제품을 찾을 수 없습니다
+          </p>
+          <p className="text-gray-500 mb-4">잠시 후 다시 시도해주세요.</p>
+          <button
+            onClick={() => router.back()}
+            className="px-4 py-2 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors"
+          >
+            돌아가기
+          </button>
         </div>
       </div>
     );
@@ -159,52 +170,121 @@ export default function ProductDetailPage() {
         >
           {/* 제품 기본 정보 */}
           <div className="p-6 lg:p-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {/* 왼쪽: 이미지 */}
-              <div className="flex justify-center">
-                <div className="relative w-64 h-64 sm:w-80 sm:h-80 bg-gray-50 rounded-lg overflow-hidden">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    className="object-contain p-4"
-                    sizes="320px"
-                  />
+            {product.image ? (
+              // 이미지가 있는 경우: 기존 2-column 레이아웃 (공간 최적화)
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* 왼쪽: 이미지 */}
+                <div className="flex justify-center">
+                  <div className="relative w-48 h-48 sm:w-64 sm:h-64 bg-gray-50 rounded-lg overflow-hidden">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      className="object-contain p-4"
+                      sizes="256px"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              {/* 오른쪽: 제품 정보 */}
-              <div className="space-y-6">
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">
-                      {product.category}
-                    </span>
-                    <span className="text-gray-500 text-sm">
-                      {product.brand}
-                    </span>
+                {/* 오른쪽: 제품 정보 */}
+                <div className="space-y-6">
+                  <div>
+                    <div className="flex items-center gap-3 mb-2">
+                      <span className="text-gray-500 text-sm">
+                        {product.brand}
+                      </span>
+                    </div>
+
+                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+                      {product.name}
+                    </h1>
+
+                    {product.description && (
+                      <p className="text-gray-600 mb-4">
+                        {product.description}
+                      </p>
+                    )}
+
+                    {product.price && (
+                      <div className="text-3xl font-bold text-blue-600 mb-6">
+                        {product.price.toLocaleString()}원
+                      </div>
+                    )}
                   </div>
 
-                  <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
-                    {product.name}
-                  </h1>
+                  {/* 액션 버튼들 */}
+                  <div className="flex gap-3">
+                    <button
+                      onClick={handleCompareClick}
+                      className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-medium transition-all duration-200 shrink-0 min-w-[132px] ${
+                        selected
+                          ? 'bg-blue-500 text-white hover:bg-blue-600'
+                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                      }`}
+                    >
+                      {selected ? (
+                        <>
+                          <Check className="w-5 h-5" />
+                          <span>비교 목록에 추가됨</span>
+                        </>
+                      ) : (
+                        <>
+                          <Plus className="w-5 h-5" />
+                          <span>비교하기</span>
+                        </>
+                      )}
+                    </button>
 
-                  {product.description && (
-                    <p className="text-gray-600 mb-4">{product.description}</p>
-                  )}
+                    {product.purchaseUrl && (
+                      <button
+                        onClick={handlePurchase}
+                        className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-blue-500 text-white rounded-full font-medium hover:bg-blue-600 transition-colors"
+                      >
+                        <span>구매하기</span>
+                        <ExternalLink className="w-5 h-5" />
+                      </button>
+                    )}
+                  </div>
 
-                  {product.price && (
-                    <div className="text-3xl font-bold text-blue-600 mb-6">
-                      {product.price.toLocaleString()}원
+                  {/* 용량 정보 제거 */}
+                </div>
+              </div>
+            ) : (
+              // 이미지가 없는 경우: 단일 컬럼으로 정보 중심 레이아웃
+              <div className="space-y-6">
+                {/* 상단: 제품 정보 */}
+                <div className="flex gap-6">
+                  {/* 제품 정보 */}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="text-gray-500 text-sm">
+                        {product.brand}
+                      </span>
                     </div>
-                  )}
+
+                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+                      {product.name}
+                    </h1>
+
+                    {product.description && (
+                      <p className="text-gray-600 mb-4">
+                        {product.description}
+                      </p>
+                    )}
+
+                    {product.price && (
+                      <div className="text-3xl font-bold text-blue-600">
+                        {product.price.toLocaleString()}원
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 {/* 액션 버튼들 */}
                 <div className="flex gap-3">
                   <button
                     onClick={handleCompareClick}
-                    className={`flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-200 ${
+                    className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-medium transition-all duration-200 shrink-0 min-w-[132px] ${
                       selected
                         ? 'bg-blue-500 text-white hover:bg-blue-600'
                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -217,7 +297,7 @@ export default function ProductDetailPage() {
                       </>
                     ) : (
                       <>
-                        <Scale className="w-5 h-5" />
+                        <Plus className="w-5 h-5" />
                         <span>비교하기</span>
                       </>
                     )}
@@ -234,23 +314,9 @@ export default function ProductDetailPage() {
                   )}
                 </div>
 
-                {/* 용량 정보 */}
-                <div className="grid grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
-                  <div>
-                    <p className="text-sm text-gray-500 mb-1">총 용량</p>
-                    <p className="font-semibold text-gray-900">
-                      {product.nutrition.totalSize}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500 mb-1">1회 제공량</p>
-                    <p className="font-semibold text-gray-900">
-                      {product.nutrition.servingSize}
-                    </p>
-                  </div>
-                </div>
+                {/* 용량 정보 제거 */}
               </div>
-            </div>
+            )}
           </div>
 
           {/* 영양성분 정보 */}
@@ -259,54 +325,49 @@ export default function ProductDetailPage() {
               영양성분 정보
             </h2>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
+            <div className="grid grid-cols-3 gap-4">
               {[
                 {
-                  label: '칼로리',
+                  label: '열량',
                   value: product.nutrition.calories,
                   unit: 'kcal',
-                  color: 'bg-blue-50 border-blue-200',
-                },
-                {
-                  label: '탄수화물',
-                  value: product.nutrition.carbohydrates,
-                  unit: 'g',
-                  color: 'bg-gray-50 border-gray-200',
-                },
-                {
-                  label: '단백질',
-                  value: product.nutrition.protein,
-                  unit: 'g',
-                  color: 'bg-green-50 border-green-200',
-                },
-                {
-                  label: '지방',
-                  value: product.nutrition.fat,
-                  unit: 'g',
-                  color: 'bg-gray-50 border-gray-200',
-                },
-                {
-                  label: '당류',
-                  value: product.nutrition.sugar,
-                  unit: 'g',
-                  color: 'bg-gray-50 border-gray-200',
                 },
                 {
                   label: '나트륨',
                   value: product.nutrition.sodium,
                   unit: 'mg',
-                  color: 'bg-orange-50 border-orange-200',
+                },
+                {
+                  label: '탄수화물',
+                  value: product.nutrition.carbohydrates,
+                  unit: 'g',
+                },
+                { label: '당류', value: product.nutrition.sugar, unit: 'g' },
+                { label: '지방', value: product.nutrition.fat, unit: 'g' },
+                {
+                  label: '트랜스지방',
+                  value: product.nutrition.fatrn ?? 0,
+                  unit: 'g',
+                },
+                {
+                  label: '포화지방',
+                  value: product.nutrition.fasat ?? 0,
+                  unit: 'g',
                 },
                 {
                   label: '콜레스테롤',
                   value: product.nutrition.cholesterol,
                   unit: 'mg',
-                  color: 'bg-gray-50 border-gray-200',
+                },
+                {
+                  label: '단백질',
+                  value: product.nutrition.protein,
+                  unit: 'g',
                 },
               ].map((nutrient) => (
                 <div
                   key={nutrient.label}
-                  className={`p-4 rounded-lg border ${nutrient.color} text-center`}
+                  className="p-4 rounded-lg border border-gray-200 text-center bg-white"
                 >
                   <p className="text-xs text-gray-600 mb-1">{nutrient.label}</p>
                   <p className="text-lg font-bold text-gray-900">
@@ -318,6 +379,12 @@ export default function ProductDetailPage() {
                 </div>
               ))}
             </div>
+
+            {product.nutConSrtrQua && (
+              <p className="mt-2 text-[11px] text-gray-400 text-right">
+                {`${product.nutConSrtrQua} 기준`}
+              </p>
+            )}
           </div>
         </motion.div>
 
@@ -333,7 +400,7 @@ export default function ProductDetailPage() {
               같은 카테고리 제품
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedProducts.map((food) => (
                 <FoodCard
                   key={food.id}

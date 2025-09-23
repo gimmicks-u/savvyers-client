@@ -19,6 +19,16 @@ bun dev
 
 `app/page.tsx` 파일을 수정하여 페이지를 편집할 수 있습니다. 파일을 수정하면 자동으로 페이지가 업데이트됩니다.
 
+### 환경 변수 설정
+
+백엔드 API 주소는 환경 변수로 관리됩니다. 루트에 `.env.local` 파일을 생성하고 아래 예시를 추가하세요.
+
+```
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8080
+```
+
+변경 시 개발 서버를 재시작하세요.
+
 ## 기본 포함 라이브러리
 
 - [Next.js](https://nextjs.org)

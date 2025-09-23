@@ -10,7 +10,6 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  Cell,
 } from 'recharts';
 import { useEffect, useState } from 'react';
 
@@ -21,6 +20,8 @@ interface NutrientBarChartProps {
     | 'carbohydrates'
     | 'protein'
     | 'fat'
+    | 'fatrn'
+    | 'fasat'
     | 'sugar'
     | 'sodium'
     | 'cholesterol';
@@ -28,8 +29,8 @@ interface NutrientBarChartProps {
   unit: string;
 }
 
-// 차트 색상 팔레트 (레이더 차트와 동일)
-const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444'];
+// 단색으로 심플하게
+const BAR_COLOR = '#9CA3AF';
 
 export default function NutrientBarChart({
   foods,
@@ -44,10 +45,9 @@ export default function NutrientBarChart({
   }, []);
 
   // 바 차트용 데이터 변환
-  const barData = foods.map((food, index) => ({
+  const barData = foods.map((food) => ({
     name: food.name,
     value: food.nutrition[nutrient],
-    color: COLORS[index],
     brand: food.brand,
   }));
 
@@ -61,10 +61,7 @@ export default function NutrientBarChart({
           <p className="font-semibold text-gray-900">{data.name}</p>
           <p className="text-sm text-gray-600">{data.brand}</p>
           <div className="flex items-center gap-2 mt-2">
-            <div
-              className="w-3 h-3 rounded-full"
-              style={{ backgroundColor: data.color }}
-            />
+            <span className="inline-block w-3 h-3 rounded-full bg-gray-400" />
             <span className="text-sm font-medium text-gray-900">
               {data.value.toFixed(1)}
               {unit}
@@ -138,11 +135,7 @@ export default function NutrientBarChart({
             width={90}
           />
           <Tooltip content={<CustomTooltip />} cursor={{ fill: '#F3F4F6' }} />
-          <Bar dataKey="value" radius={[0, 4, 4, 0]}>
-            {barData.map((entry, index) => (
-              <Cell key={`cell-${index}`} fill={entry.color} />
-            ))}
-          </Bar>
+          <Bar dataKey="value" radius={[0, 4, 4, 0]} fill={BAR_COLOR} />
         </BarChart>
       </ResponsiveContainer>
 
