@@ -67,6 +67,7 @@ export default function ProductDetailPage() {
         title: '비교 목록에서 제거되었습니다',
         description: product.name,
       });
+      setSelected(false);
     } else {
       if (isFull()) {
         toast({
@@ -83,6 +84,7 @@ export default function ProductDetailPage() {
           title: '비교 목록에 추가되었습니다',
           description: product.name,
         });
+        setSelected(true);
       }
     }
   };
@@ -214,7 +216,7 @@ export default function ProductDetailPage() {
                   <div className="flex gap-3">
                     <button
                       onClick={handleCompareClick}
-                      className={`flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-200 ${
+                      className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-medium transition-all duration-200 shrink-0 min-w-[132px] ${
                         selected
                           ? 'bg-blue-500 text-white hover:bg-blue-600'
                           : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -227,7 +229,7 @@ export default function ProductDetailPage() {
                         </>
                       ) : (
                         <>
-                          <Scale className="w-5 h-5" />
+                          <Plus className="w-5 h-5" />
                           <span>비교하기</span>
                         </>
                       )}
@@ -282,7 +284,7 @@ export default function ProductDetailPage() {
                 <div className="flex gap-3">
                   <button
                     onClick={handleCompareClick}
-                    className={`flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-200 ${
+                    className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-medium transition-all duration-200 shrink-0 min-w-[132px] ${
                       selected
                         ? 'bg-blue-500 text-white hover:bg-blue-600'
                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -295,7 +297,7 @@ export default function ProductDetailPage() {
                       </>
                     ) : (
                       <>
-                        <Scale className="w-5 h-5" />
+                        <Plus className="w-5 h-5" />
                         <span>비교하기</span>
                       </>
                     )}
