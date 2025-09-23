@@ -9,11 +9,11 @@ function toNutrition(dto: ProductDTO): NutritionalInfo {
     carbohydrates: dto.chocdf ?? 0,
     protein: dto.prot ?? 0,
     fat: dto.fatce ?? 0,
+    fasat: dto.fasat ?? 0,
+    fatrn: dto.fatrn ?? 0,
     sugar: dto.sugar ?? 0,
     sodium: dto.nat ?? 0, // 백엔드 스키마에 명시된 필드 부재로 기본값 처리
     cholesterol: dto.chole ?? 0,
-    servingSize: '1회 제공량 정보 없음',
-    totalSize: '총 용량 정보 없음',
   };
 }
 
@@ -30,7 +30,6 @@ export function mapProductDTOToFood(dto: ProductDTO): Food {
     id: String(dto.id),
     name: dto.foodNm,
     brand: dto.mfrNm,
-    category: dto.haccpData?.prdlstNm || '가공식품',
     ...(image ? { image } : {}),
     nutrition: toNutrition(dto),
     // 비즈니스상 아직 가격/구매링크 없음

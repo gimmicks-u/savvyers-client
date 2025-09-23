@@ -7,7 +7,7 @@ import { Plus } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
 import { useEffect, useState } from 'react';
-import { getCategoryIcon, iconColorClasses } from '@/lib/categoryIcons';
+// 카테고리 아이콘/색상 제거
 
 interface FoodCardProps {
   food: Food;
@@ -54,9 +54,6 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
     }
   };
 
-  // 카테고리 아이콘 가져오기
-  const CategoryIcon = getCategoryIcon(food.category);
-
   return (
     <motion.div
       whileHover={{ y: -2 }}
@@ -74,14 +71,10 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
         <div className="flex gap-4">
           {/* 정보 영역 */}
           <div className="flex-1 min-w-0 space-y-2">
-            {/* 브랜드 & 카테고리 */}
+            {/* 브랜드 */}
             <div className="flex items-center gap-2">
               <span className="text-xs font-medium text-gray-500 truncate">
                 {food.brand}
-              </span>
-              <span className="text-xs text-gray-400">•</span>
-              <span className="text-xs text-gray-500 truncate">
-                {food.category}
               </span>
             </div>
 

@@ -6,7 +6,6 @@ export const mockFoods: Food[] = [
     id: '1',
     name: '스팀 닭가슴살 오리지널',
     brand: '하림',
-    category: '닭가슴살',
     image: '/chicken_breast.webp',
     nutrition: {
       calories: 110,
@@ -16,8 +15,8 @@ export const mockFoods: Food[] = [
       sugar: 0.5,
       sodium: 320,
       cholesterol: 65,
-      servingSize: '100g',
-      totalSize: '100g',
+      fasat: 0.5,
+      fatrn: 0,
     },
     price: 3500,
     purchaseUrl: 'https://example.com/product/1',
@@ -27,7 +26,6 @@ export const mockFoods: Food[] = [
     id: '2',
     name: '소프트 닭가슴살 갈릭',
     brand: '맛있닭',
-    category: '닭가슴살',
     image: '/chicken_breast.webp',
     nutrition: {
       calories: 135,
@@ -37,8 +35,8 @@ export const mockFoods: Food[] = [
       sugar: 1.2,
       sodium: 380,
       cholesterol: 70,
-      servingSize: '100g',
-      totalSize: '100g',
+      fasat: 0.8,
+      fatrn: 0,
     },
     price: 3800,
     purchaseUrl: 'https://example.com/product/2',
@@ -48,7 +46,6 @@ export const mockFoods: Food[] = [
     id: '3',
     name: '프로틴 닭가슴살 바',
     brand: '랭킹닭컴',
-    category: '닭가슴살',
     image: '/chicken_breast.webp',
     nutrition: {
       calories: 118,
@@ -58,8 +55,8 @@ export const mockFoods: Food[] = [
       sugar: 0.8,
       sodium: 290,
       cholesterol: 60,
-      servingSize: '100g',
-      totalSize: '100g',
+      fasat: 0.7,
+      fatrn: 0,
     },
     price: 4000,
     purchaseUrl: 'https://example.com/product/3',
@@ -71,7 +68,6 @@ export const mockFoods: Food[] = [
     id: '4',
     name: '첵스 초코',
     brand: '켈로그',
-    category: '시리얼',
     image: '/cereal.webp',
     nutrition: {
       calories: 385,
@@ -81,8 +77,8 @@ export const mockFoods: Food[] = [
       sugar: 28,
       sodium: 480,
       cholesterol: 0,
-      servingSize: '30g',
-      totalSize: '300g',
+      fasat: 0.5,
+      fatrn: 0,
     },
     price: 5500,
     purchaseUrl: 'https://example.com/product/4',
@@ -92,7 +88,6 @@ export const mockFoods: Food[] = [
     id: '5',
     name: '콘푸로스트',
     brand: '켈로그',
-    category: '시리얼',
     image: '/cereal.webp',
     nutrition: {
       calories: 370,
@@ -102,8 +97,8 @@ export const mockFoods: Food[] = [
       sugar: 35,
       sodium: 280,
       cholesterol: 0,
-      servingSize: '30g',
-      totalSize: '300g',
+      fasat: 0.2,
+      fatrn: 0,
     },
     price: 4800,
     purchaseUrl: 'https://example.com/product/5',
@@ -113,7 +108,6 @@ export const mockFoods: Food[] = [
     id: '6',
     name: '그래놀라 오리지널',
     brand: '포스트',
-    category: '시리얼',
     image: '/cereal.webp',
     nutrition: {
       calories: 450,
@@ -123,8 +117,8 @@ export const mockFoods: Food[] = [
       sugar: 16,
       sodium: 190,
       cholesterol: 0,
-      servingSize: '50g',
-      totalSize: '500g',
+      fasat: 6,
+      fatrn: 0,
     },
     price: 8000,
     purchaseUrl: 'https://example.com/product/6',
@@ -136,7 +130,6 @@ export const mockFoods: Food[] = [
     id: '7',
     name: '그릭요거트 플레인',
     brand: '빙그레',
-    category: '요거트',
     image: '/yogurt.webp',
     nutrition: {
       calories: 59,
@@ -146,8 +139,8 @@ export const mockFoods: Food[] = [
       sugar: 3.5,
       sodium: 40,
       cholesterol: 5,
-      servingSize: '100g',
-      totalSize: '400g',
+      fasat: 0.1,
+      fatrn: 0,
     },
     price: 6000,
     purchaseUrl: 'https://example.com/product/7',
@@ -157,7 +150,6 @@ export const mockFoods: Food[] = [
     id: '8',
     name: '요플레 오리지널',
     brand: '빙그레',
-    category: '요거트',
     image: '/yogurt.webp',
     nutrition: {
       calories: 85,
@@ -167,8 +159,8 @@ export const mockFoods: Food[] = [
       sugar: 10,
       sodium: 45,
       cholesterol: 8,
-      servingSize: '85g',
-      totalSize: '85g x 4',
+      fasat: 1.3,
+      fatrn: 0,
     },
     price: 2800,
     purchaseUrl: 'https://example.com/product/8',
@@ -178,7 +170,6 @@ export const mockFoods: Food[] = [
     id: '9',
     name: '불가리스',
     brand: '남양유업',
-    category: '요거트',
     image: '/yogurt.webp',
     nutrition: {
       calories: 88,
@@ -188,8 +179,8 @@ export const mockFoods: Food[] = [
       sugar: 11,
       sodium: 50,
       cholesterol: 10,
-      servingSize: '100ml',
-      totalSize: '150ml x 4',
+      fasat: 1.5,
+      fatrn: 0,
     },
     price: 3500,
     purchaseUrl: 'https://example.com/product/9',
@@ -201,7 +192,6 @@ export const mockFoods: Food[] = [
     id: '10',
     name: '신라면',
     brand: '농심',
-    category: '라면',
     image: '/noodle.webp',
     nutrition: {
       calories: 510,
@@ -211,8 +201,8 @@ export const mockFoods: Food[] = [
       sugar: 3,
       sodium: 1790,
       cholesterol: 0,
-      servingSize: '120g',
-      totalSize: '120g',
+      fasat: 7,
+      fatrn: 0,
     },
     price: 1200,
     purchaseUrl: 'https://example.com/product/10',
@@ -222,7 +212,6 @@ export const mockFoods: Food[] = [
     id: '11',
     name: '진라면 순한맛',
     brand: '오뚜기',
-    category: '라면',
     image: '/noodle.webp',
     nutrition: {
       calories: 500,
@@ -232,8 +221,8 @@ export const mockFoods: Food[] = [
       sugar: 4,
       sodium: 1680,
       cholesterol: 0,
-      servingSize: '120g',
-      totalSize: '120g',
+      fasat: 7,
+      fatrn: 0,
     },
     price: 1100,
     purchaseUrl: 'https://example.com/product/11',
@@ -243,7 +232,6 @@ export const mockFoods: Food[] = [
     id: '12',
     name: '짜파게티',
     brand: '농심',
-    category: '라면',
     image: '/noodle.webp',
     nutrition: {
       calories: 615,
@@ -253,8 +241,8 @@ export const mockFoods: Food[] = [
       sugar: 7,
       sodium: 1320,
       cholesterol: 0,
-      servingSize: '140g',
-      totalSize: '140g',
+      fasat: 9,
+      fatrn: 0,
     },
     price: 1300,
     purchaseUrl: 'https://example.com/product/12',
@@ -266,7 +254,6 @@ export const mockFoods: Food[] = [
     id: '13',
     name: '새우깡',
     brand: '농심',
-    category: '과자',
     image: '/potato_chips.webp',
     nutrition: {
       calories: 515,
@@ -276,8 +263,8 @@ export const mockFoods: Food[] = [
       sugar: 7,
       sodium: 680,
       cholesterol: 0,
-      servingSize: '90g',
-      totalSize: '90g',
+      fasat: 12,
+      fatrn: 0,
     },
     price: 1500,
     purchaseUrl: 'https://example.com/product/13',
@@ -287,7 +274,6 @@ export const mockFoods: Food[] = [
     id: '14',
     name: '포카칩 오리지널',
     brand: '오리온',
-    category: '과자',
     image: '/potato_chips.webp',
     nutrition: {
       calories: 540,
@@ -297,8 +283,8 @@ export const mockFoods: Food[] = [
       sugar: 3,
       sodium: 430,
       cholesterol: 0,
-      servingSize: '66g',
-      totalSize: '66g',
+      fasat: 10,
+      fatrn: 0,
     },
     price: 1800,
     purchaseUrl: 'https://example.com/product/14',
@@ -308,7 +294,6 @@ export const mockFoods: Food[] = [
     id: '15',
     name: '초코파이',
     brand: '오리온',
-    category: '과자',
     image: '/cookie.webp',
     nutrition: {
       calories: 170,
@@ -318,8 +303,8 @@ export const mockFoods: Food[] = [
       sugar: 12,
       sodium: 85,
       cholesterol: 15,
-      servingSize: '39g',
-      totalSize: '468g (12개입)',
+      fasat: 4,
+      fatrn: 0,
     },
     price: 3500,
     purchaseUrl: 'https://example.com/product/15',
@@ -331,7 +316,6 @@ export const mockFoods: Food[] = [
     id: '16',
     name: '코카콜라',
     brand: '코카콜라',
-    category: '음료',
     image: '/coke.webp',
     nutrition: {
       calories: 139,
@@ -341,8 +325,8 @@ export const mockFoods: Food[] = [
       sugar: 35,
       sodium: 30,
       cholesterol: 0,
-      servingSize: '355ml',
-      totalSize: '355ml',
+      fasat: 0,
+      fatrn: 0,
     },
     price: 1500,
     purchaseUrl: 'https://example.com/product/16',
@@ -352,7 +336,6 @@ export const mockFoods: Food[] = [
     id: '17',
     name: '제로 콜라',
     brand: '코카콜라',
-    category: '음료',
     image: '/coke.webp',
     nutrition: {
       calories: 0,
@@ -362,8 +345,8 @@ export const mockFoods: Food[] = [
       sugar: 0,
       sodium: 28,
       cholesterol: 0,
-      servingSize: '355ml',
-      totalSize: '355ml',
+      fasat: 0,
+      fatrn: 0,
     },
     price: 1500,
     purchaseUrl: 'https://example.com/product/17',
@@ -373,7 +356,6 @@ export const mockFoods: Food[] = [
     id: '18',
     name: '오렌지 주스',
     brand: '델몬트',
-    category: '음료',
     image: '/orange_juice.webp',
     nutrition: {
       calories: 110,
@@ -383,8 +365,8 @@ export const mockFoods: Food[] = [
       sugar: 22,
       sodium: 10,
       cholesterol: 0,
-      servingSize: '240ml',
-      totalSize: '1.5L',
+      fasat: 0,
+      fatrn: 0,
     },
     price: 4500,
     purchaseUrl: 'https://example.com/product/18',
@@ -394,7 +376,7 @@ export const mockFoods: Food[] = [
 
 // 카테고리별로 필터링하는 헬퍼 함수
 export const getFoodsByCategory = (category: string): Food[] => {
-  return mockFoods.filter((food) => food.category === category);
+  return mockFoods;
 };
 
 // 검색어로 필터링하는 헬퍼 함수
@@ -404,7 +386,7 @@ export const searchFoods = (query: string): Food[] => {
     (food) =>
       food.name.toLowerCase().includes(lowerQuery) ||
       food.brand.toLowerCase().includes(lowerQuery) ||
-      food.category.toLowerCase().includes(lowerQuery),
+      false,
   );
 };
 
@@ -415,7 +397,7 @@ export const getFoodById = (id: string): Food | undefined => {
 
 // 카테고리 목록 가져오기
 export const getCategories = (): string[] => {
-  return Array.from(new Set(mockFoods.map((food) => food.category)));
+  return [];
 };
 
 // 브랜드 목록 가져오기

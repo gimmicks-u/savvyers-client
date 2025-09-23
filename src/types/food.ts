@@ -4,11 +4,11 @@ export interface NutritionalInfo {
   carbohydrates: number; // 탄수화물 (g)
   protein: number; // 단백질 (g)
   fat: number; // 지방 (g)
+  fasat?: number; // 포화지방 (g)
+  fatrn?: number; // 트랜스지방 (g)
   sugar: number; // 당류 (g)
   sodium: number; // 나트륨 (mg)
   cholesterol: number; // 콜레스테롤 (mg)
-  servingSize: string; // 1회 제공량
-  totalSize: string; // 총 용량
 }
 
 // 가공식품 정보 인터페이스
@@ -16,7 +16,6 @@ export interface Food {
   id: string;
   name: string; // 제품명
   brand: string; // 브랜드/제조사
-  category: string; // 카테고리 (예: 닭가슴살, 시리얼, 요거트 등)
   image?: string; // 제품 이미지 URL (없을 수 있음)
   nutrition: NutritionalInfo; // 영양성분 정보
   price?: number; // 가격 (옵션)

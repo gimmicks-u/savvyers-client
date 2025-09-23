@@ -12,6 +12,8 @@ export interface ProductDTO {
   enerc: number; // kcal
   prot: number; // g
   fatce: number; // g
+  fasat?: number; // saturated fat (g)
+  fatrn?: number; // trans fat (g)
   chocdf: number; // g
   nat: number;
   chole: number; // mg

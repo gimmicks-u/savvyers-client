@@ -14,7 +14,7 @@ import { toast } from '@/hooks/use-toast';
 import { useComparisonHydration } from '@/hooks/use-comparison';
 import { useProduct } from '@/features/products/hooks';
 import { searchProducts } from '@/features/products/api';
-import { getCategoryIcon } from '@/lib/categoryIcons';
+// 카테고리 아이콘 사용 제거
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -45,7 +45,7 @@ export default function ProductDetailPage() {
   useEffect(() => {
     if (data) {
       setProduct(data);
-      // 관련 제품: 제품명 키워드 기반 간단 추천 (카테고리 서버 정보가 없어 대체)
+      // 관련 제품: 제품명 키워드 기반 간단 추천
       const keyword = data.name.split(/\s+/)[0] ?? data.brand;
       searchProducts({ keyword, page: 0, size: 4 })
         .then((res) => {
@@ -188,9 +188,6 @@ export default function ProductDetailPage() {
                 <div className="space-y-6">
                   <div>
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">
-                        {product.category}
-                      </span>
                       <span className="text-gray-500 text-sm">
                         {product.brand}
                       </span>
@@ -247,42 +244,17 @@ export default function ProductDetailPage() {
                     )}
                   </div>
 
-                  {/* 용량 정보 */}
-                  <div className="grid grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
-                    <div>
-                      <p className="text-sm text-gray-500 mb-1">총 용량</p>
-                      <p className="font-semibold text-gray-900">
-                        {product.nutrition.totalSize}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-gray-500 mb-1">1회 제공량</p>
-                      <p className="font-semibold text-gray-900">
-                        {product.nutrition.servingSize}
-                      </p>
-                    </div>
-                  </div>
+                  {/* 용량 정보 제거 */}
                 </div>
               </div>
             ) : (
               // 이미지가 없는 경우: 단일 컬럼으로 정보 중심 레이아웃
               <div className="space-y-6">
-                {/* 상단: 제품 정보 및 카테고리 아이콘 */}
+                {/* 상단: 제품 정보 */}
                 <div className="flex gap-6">
-                  {/* 카테고리 아이콘 */}
-                  <div className="shrink-0 w-16 h-16 bg-gray-50 rounded-xl flex items-center justify-center">
-                    {(() => {
-                      const CategoryIcon = getCategoryIcon(product.category);
-                      return <CategoryIcon className="w-8 h-8 text-gray-400" />;
-                    })()}
-                  </div>
-
                   {/* 제품 정보 */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-3 mb-3">
-                      <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">
-                        {product.category}
-                      </span>
                       <span className="text-gray-500 text-sm">
                         {product.brand}
                       </span>
@@ -340,21 +312,7 @@ export default function ProductDetailPage() {
                   )}
                 </div>
 
-                {/* 용량 정보 */}
-                <div className="grid grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
-                  <div>
-                    <p className="text-sm text-gray-500 mb-1">총 용량</p>
-                    <p className="font-semibold text-gray-900">
-                      {product.nutrition.totalSize}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500 mb-1">1회 제공량</p>
-                    <p className="font-semibold text-gray-900">
-                      {product.nutrition.servingSize}
-                    </p>
-                  </div>
-                </div>
+                {/* 용량 정보 제거 */}
               </div>
             )}
           </div>
@@ -365,54 +323,49 @@ export default function ProductDetailPage() {
               영양성분 정보
             </h2>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
+            <div className="grid grid-cols-3 gap-4">
               {[
                 {
-                  label: '칼로리',
+                  label: '열량',
                   value: product.nutrition.calories,
                   unit: 'kcal',
-                  color: 'bg-blue-50 border-blue-200',
-                },
-                {
-                  label: '탄수화물',
-                  value: product.nutrition.carbohydrates,
-                  unit: 'g',
-                  color: 'bg-gray-50 border-gray-200',
-                },
-                {
-                  label: '단백질',
-                  value: product.nutrition.protein,
-                  unit: 'g',
-                  color: 'bg-green-50 border-green-200',
-                },
-                {
-                  label: '지방',
-                  value: product.nutrition.fat,
-                  unit: 'g',
-                  color: 'bg-gray-50 border-gray-200',
-                },
-                {
-                  label: '당류',
-                  value: product.nutrition.sugar,
-                  unit: 'g',
-                  color: 'bg-gray-50 border-gray-200',
                 },
                 {
                   label: '나트륨',
                   value: product.nutrition.sodium,
                   unit: 'mg',
-                  color: 'bg-orange-50 border-orange-200',
+                },
+                {
+                  label: '탄수화물',
+                  value: product.nutrition.carbohydrates,
+                  unit: 'g',
+                },
+                { label: '당류', value: product.nutrition.sugar, unit: 'g' },
+                { label: '지방', value: product.nutrition.fat, unit: 'g' },
+                {
+                  label: '트랜스지방',
+                  value: product.nutrition.fatrn ?? 0,
+                  unit: 'g',
+                },
+                {
+                  label: '포화지방',
+                  value: product.nutrition.fasat ?? 0,
+                  unit: 'g',
                 },
                 {
                   label: '콜레스테롤',
                   value: product.nutrition.cholesterol,
                   unit: 'mg',
-                  color: 'bg-gray-50 border-gray-200',
+                },
+                {
+                  label: '단백질',
+                  value: product.nutrition.protein,
+                  unit: 'g',
                 },
               ].map((nutrient) => (
                 <div
                   key={nutrient.label}
-                  className={`p-4 rounded-lg border ${nutrient.color} text-center`}
+                  className="p-4 rounded-lg border border-gray-200 text-center bg-white"
                 >
                   <p className="text-xs text-gray-600 mb-1">{nutrient.label}</p>
                   <p className="text-lg font-bold text-gray-900">

@@ -8,8 +8,8 @@ interface ComparisonTableProps {
   foods: Food[];
 }
 
-// 차트 색상 팔레트 (다른 차트와 동일)
-const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444'];
+// 색상 아이콘 제거하여 심플하게
+const COLORS = ['#9CA3AF', '#9CA3AF', '#9CA3AF', '#9CA3AF'];
 
 export default function ComparisonTable({ foods }: ComparisonTableProps) {
   const handlePurchase = (url?: string) => {
@@ -29,10 +29,7 @@ export default function ComparisonTable({ foods }: ComparisonTableProps) {
             {foods.map((food, index) => (
               <th key={food.id} className="px-4 py-3 text-center min-w-[200px]">
                 <div className="flex items-center justify-center gap-2">
-                  <div
-                    className="w-3 h-3 rounded-full flex-shrink-0"
-                    style={{ backgroundColor: COLORS[index] }}
-                  />
+                  {/* 색 아이콘 제거 */}
                   <span className="text-sm font-semibold text-gray-900 truncate">
                     {food.name}
                   </span>
@@ -69,46 +66,19 @@ export default function ComparisonTable({ foods }: ComparisonTableProps) {
                     <p className="text-xs text-gray-600 font-medium">
                       {food.brand}
                     </p>
-                    <p className="text-xs text-gray-500">{food.category}</p>
+                    {/* 카테고리 제거 */}
                   </div>
                 </div>
               </td>
             ))}
           </tr>
 
-          {/* 용량 정보 */}
-          <tr className="border-b border-gray-100 bg-gray-50/50">
-            <td className="sticky left-0 bg-gray-50/50 px-4 py-3 text-sm font-medium text-gray-700">
-              총 용량
-            </td>
-            {foods.map((food) => (
-              <td
-                key={food.id}
-                className="px-4 py-3 text-center text-sm text-gray-900"
-              >
-                {food.nutrition.totalSize}
-              </td>
-            ))}
-          </tr>
-
-          <tr className="border-b border-gray-100">
-            <td className="sticky left-0 bg-white px-4 py-3 text-sm font-medium text-gray-700">
-              1회 제공량
-            </td>
-            {foods.map((food) => (
-              <td
-                key={food.id}
-                className="px-4 py-3 text-center text-sm text-gray-900"
-              >
-                {food.nutrition.servingSize}
-              </td>
-            ))}
-          </tr>
+          {/* 용량 정보 제거 */}
 
           {/* 영양 정보 */}
-          <tr className="border-b border-gray-100 bg-blue-50/30">
-            <td className="sticky left-0 bg-blue-50/30 px-4 py-3 text-sm font-medium text-gray-700">
-              칼로리
+          <tr className="border-b border-gray-100">
+            <td className="sticky left-0 bg-white px-4 py-3 text-sm font-medium text-gray-700">
+              열량
             </td>
             {foods.map((food) => (
               <td key={food.id} className="px-4 py-3 text-center">
@@ -134,19 +104,7 @@ export default function ComparisonTable({ foods }: ComparisonTableProps) {
             ))}
           </tr>
 
-          <tr className="border-b border-gray-100 bg-green-50/30">
-            <td className="sticky left-0 bg-green-50/30 px-4 py-3 text-sm font-medium text-gray-700">
-              단백질
-            </td>
-            {foods.map((food) => (
-              <td key={food.id} className="px-4 py-3 text-center">
-                <span className="text-sm font-semibold text-gray-900">
-                  {food.nutrition.protein}
-                </span>
-                <span className="text-xs text-gray-500 ml-1">g</span>
-              </td>
-            ))}
-          </tr>
+          {/* 순서 정렬: 열량, 나트륨, 탄수화물, 당류, 지방, 트랜스지방, 포화지방, 콜레스테롤, 단백질 */}
 
           <tr className="border-b border-gray-100">
             <td className="sticky left-0 bg-white px-4 py-3 text-sm font-medium text-gray-700">
@@ -156,6 +114,36 @@ export default function ComparisonTable({ foods }: ComparisonTableProps) {
               <td key={food.id} className="px-4 py-3 text-center">
                 <span className="text-sm font-medium text-gray-900">
                   {food.nutrition.fat}
+                </span>
+                <span className="text-xs text-gray-500 ml-1">g</span>
+              </td>
+            ))}
+          </tr>
+
+          {/* 트랜스지방 */}
+          <tr className="border-b border-gray-100">
+            <td className="sticky left-0 bg-white px-4 py-3 text-sm font-medium text-gray-700">
+              트랜스지방
+            </td>
+            {foods.map((food) => (
+              <td key={food.id} className="px-4 py-3 text-center">
+                <span className="text-sm font-medium text-gray-900">
+                  {food.nutrition.fatrn ?? 0}
+                </span>
+                <span className="text-xs text-gray-500 ml-1">g</span>
+              </td>
+            ))}
+          </tr>
+
+          {/* 포화지방 */}
+          <tr className="border-b border-gray-100">
+            <td className="sticky left-0 bg-white px-4 py-3 text-sm font-medium text-gray-700">
+              포화지방
+            </td>
+            {foods.map((food) => (
+              <td key={food.id} className="px-4 py-3 text-center">
+                <span className="text-sm font-medium text-gray-900">
+                  {food.nutrition.fasat ?? 0}
                 </span>
                 <span className="text-xs text-gray-500 ml-1">g</span>
               </td>

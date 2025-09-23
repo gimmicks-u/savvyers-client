@@ -16,8 +16,8 @@ interface RadarChartContentProps {
   foods: Food[];
 }
 
-// 차트 색상 팔레트
-const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444'];
+// 단색 계열로 심플하게
+const COLORS = ['#9CA3AF', '#9CA3AF', '#9CA3AF', '#9CA3AF'];
 
 export default function RadarChartContent({ foods }: RadarChartContentProps) {
   // 영양소별 최대값 정의 (정규화를 위한 기준값)
@@ -34,7 +34,7 @@ export default function RadarChartContent({ foods }: RadarChartContentProps) {
   // 레이더 차트용 데이터 변환
   const radarData = [
     {
-      nutrient: '칼로리',
+      nutrient: '열량',
       ...foods.reduce(
         (acc, food, index) => ({
           ...acc,
@@ -125,7 +125,7 @@ export default function RadarChartContent({ foods }: RadarChartContentProps) {
             let displayValue = actualValue.toFixed(1);
             let unit = 'g';
 
-            if (nutrientKey === '칼로리') {
+            if (nutrientKey === '열량') {
               unit = 'kcal';
               displayValue = actualValue.toFixed(0);
             } else if (
