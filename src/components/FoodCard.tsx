@@ -3,7 +3,7 @@
 import { Food } from '@/types/food';
 import { useComparisonStore } from '@/store/comparisonStore';
 import { motion } from 'framer-motion';
-import { Plus } from 'lucide-react';
+import { Plus, Check } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
 import { useEffect, useState } from 'react';
@@ -155,8 +155,17 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
-            <Plus className="w-3 h-3" />
-            <span>{mounted && selected ? '선택됨' : '비교하기'}</span>
+            {mounted && selected ? (
+              <>
+                <Check className="w-3 h-3" />
+                <span>선택됨</span>
+              </>
+            ) : (
+              <>
+                <Plus className="w-3 h-3" />
+                <span>비교하기</span>
+              </>
+            )}
           </button>
         </div>
       </div>
