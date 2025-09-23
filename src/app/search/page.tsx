@@ -10,20 +10,27 @@ import { motion } from 'framer-motion';
 import { Search } from 'lucide-react';
 import { useComparisonHydration } from '@/hooks/use-comparison';
 import { useSearchProducts } from '@/features/products/hooks';
+import { Button } from '@/components/ui/button';
 
 function SearchContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const query = searchParams.get('q') || '';
+  const pageParam = Number(searchParams.get('page') || '1') || 1;
+  const PAGE_SIZE = 24;
 
   const [searchQuery, setSearchQuery] = useState(query);
 
   const { data, isPending } = useSearchProducts(
-    { keyword: searchQuery, page: 0, size: 24 },
+    { keyword: searchQuery, page: Math.max(0, pageParam - 1), size: PAGE_SIZE },
     Boolean(searchQuery),
   );
   const searchResults: Food[] = data?.items ?? [];
   const totalCount = data?.total ?? 0;
+  const totalPages =
+    data?.totalPages ??
+    (totalCount && PAGE_SIZE ? Math.ceil(totalCount / PAGE_SIZE) : 0);
+  const currentPage = data ? data.page + 1 : pageParam;
 
   // Store hydration
   useComparisonHydration();
@@ -35,9 +42,19 @@ function SearchContent() {
 
   const handleSearch = (newQuery: string) => {
     setSearchQuery(newQuery);
-    // URL 업데이트
-    router.push(`/search?q=${encodeURIComponent(newQuery)}`);
+    // 새 검색 시 1페이지로 이동. size 유지
+    router.push(`/search?q=${encodeURIComponent(newQuery)}&page=1`);
   };
+
+  const goToPage = (nextPage: number) => {
+    const safePage = Math.max(1, Math.min(nextPage, Math.max(1, totalPages)));
+    router.push(
+      `/search?q=${encodeURIComponent(searchQuery)}&page=${safePage}`,
+    );
+  };
+
+  const handlePrev = () => goToPage(currentPage - 1);
+  const handleNext = () => goToPage(currentPage + 1);
 
   const handleFoodClick = (food: Food) => {
     // 개별 제품 상세 페이지로 이동 (추후 구현)
@@ -130,6 +147,70 @@ function SearchContent() {
             </p>
           </div>
         ) : null}
+
+        {/* 페이지네이션 */}
+        {searchQuery && totalPages > 0 && (
+          <div className="mt-8 flex items-center justify-between">
+            <p className="text-sm text-gray-500">
+              총 {totalCount.toLocaleString()}개 · {currentPage}/{totalPages}{' '}
+              페이지
+            </p>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handlePrev}
+                disabled={isPending || currentPage <= 1}
+                aria-label="이전 페이지"
+              >
+                이전
+              </Button>
+              <div className="hidden sm:flex items-center gap-1">
+                {(() => {
+                  const windowSize = 5;
+                  const half = Math.floor(windowSize / 2);
+                  const start = Math.max(
+                    1,
+                    Math.min(
+                      currentPage - half,
+                      Math.max(1, totalPages - windowSize + 1),
+                    ),
+                  );
+                  const end = Math.min(totalPages, start + windowSize - 1);
+                  const pages = Array.from(
+                    { length: end - start + 1 },
+                    (_, i) => start + i,
+                  );
+                  return pages.map((pageNum) => {
+                    const isActive = pageNum === currentPage;
+                    return (
+                      <Button
+                        key={pageNum}
+                        variant={isActive ? 'default' : 'outline'}
+                        size="sm"
+                        disabled={isPending}
+                        onClick={() => goToPage(pageNum)}
+                        aria-current={isActive ? 'page' : undefined}
+                        aria-label={`${pageNum} 페이지로 이동`}
+                      >
+                        {pageNum}
+                      </Button>
+                    );
+                  });
+                })()}
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleNext}
+                disabled={isPending || currentPage >= totalPages}
+                aria-label="다음 페이지"
+              >
+                다음
+              </Button>
+            </div>
+          </div>
+        )}
 
         {/* 하단 여백 (ComparisonBar를 위한 공간) */}
         <div className="h-24" />

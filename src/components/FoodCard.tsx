@@ -86,7 +86,7 @@ export default function FoodCard({ food, onClick }: FoodCardProps) {
             </div>
 
             {/* 제품명 */}
-            <h3 className="font-bold text-gray-900 leading-tight line-clamp-2 text-sm">
+            <h3 className="font-bold text-gray-900 leading-tight line-clamp-2 text-base">
               {food.name}
             </h3>
 
