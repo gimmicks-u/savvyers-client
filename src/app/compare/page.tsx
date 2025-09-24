@@ -123,9 +123,6 @@ export default function ComparePage() {
           {/* 상세 정보 테이블 섹션 */}
           <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
             <h2 className="text-lg font-bold text-gray-900 mb-4">상세 정보</h2>
-            <p className="text-sm text-gray-600 mb-6">
-              제품별 영양 정보와 구매 링크를 확인하세요.
-            </p>
             <ComparisonTable foods={selectedFoods} />
           </section>
 
