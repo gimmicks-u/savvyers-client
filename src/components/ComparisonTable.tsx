@@ -2,6 +2,7 @@
 
 import { Food } from '@/types/food';
 import Image from 'next/image';
+import { getSeriesColor } from '@/constants/chart';
 
 interface ComparisonTableProps {
   foods: Food[];
@@ -33,8 +34,13 @@ export default function ComparisonTable({ foods }: ComparisonTableProps) {
                       />
                     </div>
                   ) : null}
-                  <span className="text-sm font-semibold text-gray-900 truncate">
+                  <span className="text-sm font-semibold text-gray-900 truncate flex items-center gap-1">
                     {food.name}
+                    <span
+                      className="inline-block w-2 h-2 rounded-full"
+                      style={{ backgroundColor: getSeriesColor(index).stroke }}
+                      aria-label="차트 색상 표시"
+                    />
                   </span>
                 </div>
               </th>

@@ -11,13 +11,13 @@ import {
   Legend,
   Tooltip,
 } from 'recharts';
+import { getSeriesColor } from '@/constants/chart';
 
 interface RadarChartContentProps {
   foods: Food[];
 }
 
-// 단색 계열로 심플하게
-const COLORS = ['#9CA3AF', '#9CA3AF', '#9CA3AF', '#9CA3AF'];
+// 공통 팔레트 사용
 
 export default function RadarChartContent({ foods }: RadarChartContentProps) {
   // 영양소별 최대값 정의 (정규화를 위한 기준값)
@@ -200,17 +200,20 @@ export default function RadarChartContent({ foods }: RadarChartContentProps) {
             axisLine={false}
           />
 
-          {foods.map((food, index) => (
-            <Radar
-              key={food.id}
-              name={food.name}
-              dataKey={food.name}
-              stroke={COLORS[index]}
-              fill={COLORS[index]}
-              fillOpacity={0.2}
-              strokeWidth={2}
-            />
-          ))}
+          {foods.map((food, index) => {
+            const { stroke, fill } = getSeriesColor(index);
+            return (
+              <Radar
+                key={food.id}
+                name={food.name}
+                dataKey={food.name}
+                stroke={stroke}
+                fill={fill}
+                fillOpacity={1}
+                strokeWidth={2}
+              />
+            );
+          })}
 
           <Tooltip content={<CustomTooltip />} />
           <Legend content={<CustomLegend />} />
