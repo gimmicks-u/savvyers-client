@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useComparisonStore } from '@/store/comparisonStore';
 import dynamic from 'next/dynamic';
 import ComparisonTable from '@/components/ComparisonTable';
-import { ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { toast } from '@/hooks/use-toast';
 import { useComparisonHydration } from '@/hooks/use-comparison';
@@ -74,31 +73,8 @@ export default function ComparePage() {
         aria-hidden="true"
       />
 
-      {/* 헤더 */}
-      <div className="sticky top-[calc(theme(spacing.4)+theme(spacing.12))] sm:top-[calc(theme(spacing.4)+theme(spacing.14))] z-40 bg-transparent">
-        <div className="w-full max-w-4xl mx-auto px-4 py-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => router.back()}
-                className="shrink-0 flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-gray-200 bg-white/40 backdrop-blur-md shadow-[4px_4px_12px_rgba(0,0,0,0.15)] text-gray-700 hover:bg-white/50 transition-all"
-              >
-                <ArrowLeft className="w-5 h-5" />
-                <span className="font-medium">돌아가기</span>
-              </button>
-
-              <div className="h-5 w-px bg-gray-300" />
-
-              <h1 className="text-xl font-bold text-gray-900">
-                영양성분 비교
-                <span className="ml-2 text-base font-normal text-gray-500">
-                  ({selectedFoods.length}개 제품)
-                </span>
-              </h1>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* 비교 페이지 상단 텍스트 제거: 내비게이션에 화살표만 표시됨 */}
+      <div className="sticky top-[calc(theme(spacing.4)+theme(spacing.12))] sm:top-[calc(theme(spacing.4)+theme(spacing.14))] z-40 bg-transparent" />
 
       {/* 비교 컨텐츠 */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
