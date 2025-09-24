@@ -22,7 +22,7 @@ const COLORS = ['#9CA3AF', '#9CA3AF', '#9CA3AF', '#9CA3AF'];
 export default function RadarChartContent({ foods }: RadarChartContentProps) {
   // 영양소별 최대값 정의 (정규화를 위한 기준값)
   const maxValues = {
-    칼로리: 600, // kcal
+    열량: 600, // kcal
     탄수화물: 100, // g
     단백질: 30, // g
     지방: 40, // g
@@ -38,7 +38,9 @@ export default function RadarChartContent({ foods }: RadarChartContentProps) {
       ...foods.reduce(
         (acc, food, index) => ({
           ...acc,
-          [food.name]: (food.nutrition.calories / maxValues.칼로리) * 100,
+          [food.name]: Number.isFinite(food.nutrition.calories)
+            ? (food.nutrition.calories / maxValues.열량) * 100
+            : 0,
         }),
         {},
       ),
