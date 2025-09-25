@@ -20,9 +20,13 @@ export default function Navigation() {
             <ArrowLeft className="w-5 h-5" />
           </button>
         )}
-        <div className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
+        <button
+          onClick={() => router.push('/')}
+          aria-label="홈으로 이동"
+          className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight hover:text-gray-700 transition-colors cursor-pointer"
+        >
           savvyers
-        </div>
+        </button>
       </div>
     </nav>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import { Search } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface SearchInputProps {
   placeholder?: string;
@@ -9,6 +9,7 @@ interface SearchInputProps {
   className?: string;
   variant?: 'solid' | 'translucent';
   fullWidth?: boolean; // 컨테이너 최대 너비로 확장 여부
+  initialValue?: string; // 초기 검색어 값
 }
 
 export default function SearchInput({
@@ -17,8 +18,14 @@ export default function SearchInput({
   className = '',
   variant = 'solid',
   fullWidth = false,
+  initialValue = '',
 }: SearchInputProps) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialValue);
+
+  // initialValue가 변경될 때 내부 상태 동기화
+  useEffect(() => {
+    setQuery(initialValue);
+  }, [initialValue]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
