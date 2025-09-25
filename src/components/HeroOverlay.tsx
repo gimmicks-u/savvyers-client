@@ -33,11 +33,11 @@ export default function HeroOverlay({
             linear-gradient(
               to bottom,
               transparent 0%,
-              transparent 15%,
-              rgba(255, 255, 255, 0.8) 35%,
-              rgba(255, 255, 255, 0.95) 50%,
-              rgba(255, 255, 255, 0.8) 65%,
-              transparent 85%,
+              transparent 10%,
+              rgba(255, 255, 255, 0.8) 30%,
+              rgba(255, 255, 255, 0.95) 45%,
+              rgba(255, 255, 255, 0.8) 60%,
+              transparent 80%,
               transparent 100%
             )
           `,
@@ -48,10 +48,10 @@ export default function HeroOverlay({
       <div
         className="
           relative z-20 w-full h-full
-          flex flex-col items-center justify-start
+          flex flex-col items-center justify-center
           pointer-events-auto
           px-2 sm:px-4 lg:px-6
-          pt-[25vh] sm:pt-[28vh] lg:pt-[35vh]
+          transform -translate-y-8 sm:-translate-y-12
         "
       >
         <div className="w-full mx-auto text-center">{children}</div>
