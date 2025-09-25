@@ -1,6 +1,6 @@
 'use client';
 
-import { Search } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 interface SearchInputProps {
@@ -62,6 +62,17 @@ export default function SearchInput({
               className="flex-1 bg-transparent border-none outline-none text-gray-900 placeholder-gray-500 text-base sm:text-lg font-medium"
               aria-label="가공식품 검색"
             />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                className="ml-2 p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
+                aria-label="입력 지우기"
+                title="입력 지우기"
+              >
+                <X className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+              </button>
+            )}
           </div>
         );
       })()}
