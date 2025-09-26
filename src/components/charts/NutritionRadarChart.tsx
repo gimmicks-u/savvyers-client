@@ -11,8 +11,7 @@ interface NutritionRadarChartProps {
   foods: Food[];
 }
 
-// 차트 색상 팔레트
-const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444'];
+// 시리즈 색상은 `src/constants/chart.ts`의 공통 팔레트를 사용합니다.
 
 export default function NutritionRadarChart({
   foods,

@@ -86,6 +86,7 @@ function SearchContent() {
             className="w-full"
             variant="translucent"
             fullWidth
+            initialValue={query}
           />
         </div>
       </div>
