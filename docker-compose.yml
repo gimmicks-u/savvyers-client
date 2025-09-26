@@ -1,0 +1,10 @@
+version: '3'
+
+services:
+  savvyers-client-dev:
+    container_name: savvyers-client-dev
+    ports:
+      - 5000:3000
+    networks:
+      - default
+    restart: unless-stopped
