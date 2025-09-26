@@ -2,6 +2,9 @@ version: '3'
 
 services:
   savvyers-client-dev:
+    build:
+      context: .
+      dockerfile: dockerfile
     container_name: savvyers-client-dev
     ports:
       - 5000:3000
