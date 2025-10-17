@@ -96,5 +96,5 @@ jobs:
             docker run -d --name savvyers-client-dev --restart unless-stopped \
               -p 5000:3000 \
               -e NODE_ENV=dev \
-              "${{ steps.meta.outputs.tag }}"
               -e NEXT_TELEMETRY_DISABLED=1 \
+              "${{ steps.meta.outputs.tag }}"
