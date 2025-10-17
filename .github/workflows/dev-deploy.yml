@@ -1,0 +1,100 @@
+name: Deploy Dev (Docker)
+
+on:
+  push:
+    branches:
+      - feature/docker-for-cicd
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Docker versions
+        run: |
+          docker --version
+          docker compose version
+
+      - name: Prepare env file for build (from secrets)
+        run: |
+          mkdir -p env
+          # Build-time env for Next.js (client-exposed vars must exist at build)
+          cat << 'EOF' > .env
+          ${{ secrets.ENV_DEV }}
+          EOF
+
+      - name: Build Docker image via compose (no cache)
+        run: |
+          docker compose -f docker/dev/docker-compose.yml build --no-cache
+
+      - name: Derive built image and tag
+        id: meta
+        run: |
+          IMAGE=$(docker compose -f docker/dev/docker-compose.yml config --images | tail -n 1)
+          TAG="savvyers/savvyers-client-dev:${GITHUB_SHA}"
+          LATEST="savvyers/savvyers-client-dev:latest"
+          docker tag "$IMAGE" "$TAG"
+          docker tag "$IMAGE" "$LATEST"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Save image to tarball
+        run: |
+          docker save -o savvyers-client-dev-image.tar "${{ steps.meta.outputs.tag }}"
+
+      - name: Ensure tarball is readable
+        run: |
+          ls -l savvyers-client-dev-image.tar || true
+          chmod 644 savvyers-client-dev-image.tar
+          ls -l savvyers-client-dev-image.tar
+
+      - name: Upload image tarball to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          source: './savvyers-client-dev-image.tar'
+          target: '/home/kim/apps/savvyers/deploy/dev/client'
+
+      - name: Create/Update env file on server (from secrets)
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script_stop: true
+          script: |
+            mkdir -p /home/kim/apps/savvyers/deploy/dev/client/env
+            cat > /home/kim/apps/savvyers/deploy/dev/client/env/.env.dev << 'EOF'
+            ${{ secrets.ENV_DEV }}
+            EOF
+
+      - name: Deploy container on server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script_stop: true
+          script: |
+            set -e
+            mkdir -p /home/kim/apps/savvyers/deploy/dev/client
+            cd /home/kim/apps/savvyers/deploy/dev/client
+            docker rm -f savvyers-client-dev || true
+            docker load -i savvyers-client-dev-image.tar
+            rm -f savvyers-client-dev-image.tar
+            docker run -d --name savvyers-client-dev --restart unless-stopped \
+              -p 5000:3000 \
+              -e NODE_ENV=dev \
+              "${{ steps.meta.outputs.tag }}"
+              -e NEXT_TELEMETRY_DISABLED=1 \
