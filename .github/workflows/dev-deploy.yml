@@ -64,20 +64,6 @@ jobs:
           source: './savvyers-client-dev-image.tar'
           target: '/home/kim/apps/savvyers/deploy/dev/client'
 
-      - name: Create/Update env file on server (from secrets)
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USERNAME }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT }}
-          script_stop: true
-          script: |
-            mkdir -p /home/kim/apps/savvyers/deploy/dev/client/env
-            cat > /home/kim/apps/savvyers/deploy/dev/client/env/.env.dev << 'EOF'
-            ${{ secrets.ENV_DEV }}
-            EOF
-
       - name: Deploy container on server
         uses: appleboy/ssh-action@v1.0.3
         with:
@@ -87,6 +73,13 @@ jobs:
           port: ${{ secrets.SSH_PORT }}
           script_stop: true
           script: |
+            # 1. Create env file
+            mkdir -p /home/kim/apps/savvyers/deploy/dev/client/env
+            cat > /home/kim/apps/savvyers/deploy/dev/client/env/.env.dev << 'EOF'
+            ${{ secrets.ENV_DEV }}
+            EOF
+
+            # 2. Deploy container
             set -e
             mkdir -p /home/kim/apps/savvyers/deploy/dev/client
             cd /home/kim/apps/savvyers/deploy/dev/client

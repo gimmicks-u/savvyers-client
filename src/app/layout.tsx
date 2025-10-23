@@ -17,9 +17,6 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'Savvyers',
   description: '흩어져 있는 영양정보 한눈에 비교하고 스마트하게 쇼핑',
-  icons: {
-    icon: '/favicon.png',
-  },
 };
 
 export default function RootLayout({
