@@ -36,7 +36,6 @@ export default function Home() {
       { src: '/chicken.webp' },
       { src: '/hotdog.webp' },
     ],
-
     [
       { src: '/cheese.webp' },
       { src: '/chocolate.webp' },
@@ -45,6 +44,15 @@ export default function Home() {
       { src: '/soda.webp' },
       { src: '/icecream.webp' },
       { src: '/orange_juice.webp' },
+    ],
+    [
+      { src: '/bacon.webp' },
+      { src: '/ddeokbokki.webp' },
+      { src: '/chips.webp' },
+      { src: '/jam.webp' },
+      { src: '/peanut_butter.webp' },
+      { src: '/biscuit.webp' },
+      { src: '/sausage.webp' },
     ],
   ];
 
