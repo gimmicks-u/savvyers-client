@@ -19,40 +19,33 @@ export default function HeroOverlay({
         ${className}
       `}
     >
-      {/* 중앙에서 위아래로 투명해지는 그라데이션 */}
+      {/* 네비게이션 아래 영역 기준의 하얀색 그라데이션 */}
       <div
         className="
-          absolute inset-0 w-full h-full
-          bg-gradient-to-b 
-          from-transparent 
-          via-white/80 
-          to-transparent
+          absolute left-0 right-0
+          w-full
+          bg-gradient-to-b
+          from-transparent via-white/80 to-transparent
         "
         style={{
-          backgroundImage: `
-            linear-gradient(
-              to bottom,
-              transparent 0%,
-              transparent 10%,
-              rgba(255, 255, 255, 0.8) 30%,
-              rgba(255, 255, 255, 0.95) 45%,
-              rgba(255, 255, 255, 0.8) 60%,
-              transparent 80%,
-              transparent 100%
-            )
-          `,
+          top: 'var(--nav-offset)',
+          height: 'calc(100vh - var(--nav-offset))',
         }}
       />
 
       {/* 서비스 소개 텍스트 영역 */}
       <div
         className="
-          relative z-20 w-full h-full
+          absolute left-0 right-0 z-20
+          w-full
           flex flex-col items-center justify-center
           pointer-events-auto
           px-2 sm:px-4 lg:px-6
-          transform -translate-y-8 sm:-translate-y-12
         "
+        style={{
+          top: 'var(--nav-offset)',
+          minHeight: 'calc(100vh - var(--nav-offset))',
+        }}
       >
         <div className="w-full mx-auto text-center">{children}</div>
       </div>

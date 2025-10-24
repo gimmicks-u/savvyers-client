@@ -29,6 +29,8 @@
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
+    /* Height occupied by fixed navigation (top gap + nav height) */
+    --nav-offset: 4rem; /* base: top-4 (1rem) + h-12 (3rem) */
   }
 
   .dark {
@@ -56,6 +58,13 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
+  }
+}
+
+/* responsive override for nav offset (sm: h-14 => 3.5rem) */
+@media (min-width: 640px) {
+  :root {
+    --nav-offset: 4.5rem; /* top-4 (1rem) + h-14 (3.5rem) */
   }
 }
 
