@@ -32,12 +32,12 @@ jobs:
 
       - name: Build Docker image via compose (no cache)
         run: |
-          docker compose -f docker/dev/docker-compose.yml build --no-cache
+          docker compose -f deploy/dev/docker-compose.yml build --no-cache
 
       - name: Derive built image and tag
         id: meta
         run: |
-          IMAGE=$(docker compose -f docker/dev/docker-compose.yml config --images | tail -n 1)
+          IMAGE=$(docker compose -f deploy/dev/docker-compose.yml config --images | tail -n 1)
           TAG="savvyers/savvyers-client-dev:${GITHUB_SHA}"
           LATEST="savvyers/savvyers-client-dev:latest"
           docker tag "$IMAGE" "$TAG"
