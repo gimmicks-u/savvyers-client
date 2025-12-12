@@ -21,21 +21,21 @@ GREEN_PORT="5002"
 cd $DEPLOY_PATH
 
 echo "=========================================="
-echo "[STEP 1/8] Loading Docker image..."
+echo "[STEP 1/7] Loading Docker image..."
 echo "=========================================="
 docker load -i savvyers-client-prod-image.tar
 echo "✓ Image loaded successfully"
 
 echo ""
 echo "=========================================="
-echo "[STEP 2/8] Cleaning up tarball..."
+echo "[STEP 2/7] Cleaning up tarball..."
 echo "=========================================="
 rm -f savvyers-client-prod-image.tar
 echo "✓ Tarball removed"
 
 echo ""
 echo "=========================================="
-echo "[STEP 3/8] Determining deploy target..."
+echo "[STEP 3/7] Determining deploy target..."
 echo "=========================================="
 
 # Default: deploy to Blue
@@ -61,14 +61,7 @@ echo "✓ Target determined"
 
 echo ""
 echo "=========================================="
-echo "[STEP 4/8] Setting up network..."
-echo "=========================================="
-docker network inspect shared-elastic >/dev/null 2>&1 || docker network create shared-elastic
-echo "✓ Network ready"
-
-echo ""
-echo "=========================================="
-echo "[STEP 5/8] Deploying container..."
+echo "[STEP 4/7] Deploying container..."
 echo "=========================================="
 echo "Removing old container if exists..."
 docker rm -f "$DEPLOY_CONTAINER" || true
@@ -79,7 +72,6 @@ ls -la $DEPLOY_PATH/env/.env.prod || echo "WARNING: env file not found!"
 echo "Starting new container..."
 docker run -d --name "$DEPLOY_CONTAINER" --restart unless-stopped \
     -p "$DEPLOY_PORT":3000 \
-    --network shared-elastic \
     -e NODE_ENV=production \
     -e NEXT_TELEMETRY_DISABLED=1 \
     "$IMAGE_TAG"
@@ -90,7 +82,7 @@ echo "✓ Container deployed"
 
 echo ""
 echo "=========================================="
-echo "[STEP 6/8] Health check..."
+echo "[STEP 5/7] Health check..."
 echo "=========================================="
 MAX_RETRIES=30
 RETRY_INTERVAL=2
@@ -117,7 +109,7 @@ fi
 
 echo ""
 echo "=========================================="
-echo "[STEP 7/8] Switching Nginx upstream..."
+echo "[STEP 6/7] Switching Nginx upstream..."
 echo "=========================================="
 echo "Copying upstream config..."
 sudo cp $DEPLOY_PATH/nginx/upstream-$DEPLOY_TARGET.conf /etc/nginx/includes/savvyers-client-upstream.conf
@@ -140,7 +132,7 @@ fi
 
 echo ""
 echo "=========================================="
-echo "[STEP 8/8] Cleaning up old container..."
+echo "[STEP 7/7] Cleaning up old container..."
 echo "=========================================="
 if [ "$DEPLOY_TARGET" = "blue" ]; then
     OLD_CONTAINER="$GREEN_CONTAINER"
