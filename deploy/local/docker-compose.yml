@@ -1,0 +1,13 @@
+version: '3'
+
+services:
+  savvyers-client-local:
+    build:
+      context: ../../
+      dockerfile: deploy/local/dockerfile
+    container_name: savvyers-client-local
+    ports:
+      - 5000:3000
+    networks:
+      - default
+    restart: unless-stopped
