@@ -3,7 +3,7 @@ name: Deploy Prod (Blue/Green)
 on:
   push:
     branches:
-      - feature/ready-to-main
+      - main
   workflow_dispatch:
 
 concurrency:
