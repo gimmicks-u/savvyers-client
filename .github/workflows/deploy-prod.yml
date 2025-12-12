@@ -92,7 +92,7 @@ jobs:
           target: '${{ env.DEPLOY_PATH }}'
           strip_components: 2
 
-      - name: Create/Update env file on server (from secrets), Blue/Green Deploy
+      - name: Blue/Green Deploy
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SSH_HOST }}
@@ -101,10 +101,6 @@ jobs:
           port: ${{ secrets.SSH_PORT }}
           script_stop: true
           script: |
-            mkdir -p ${{ env.DEPLOY_PATH }}/env
-            echo "${{ secrets.ENV_PROD }}" > ${{ env.DEPLOY_PATH }}/env/.env.prod
-            echo "✓ Env file created/updated"
-
             echo "=========================================="
             echo "Starting Blue/Green Deploy"
             echo "=========================================="
