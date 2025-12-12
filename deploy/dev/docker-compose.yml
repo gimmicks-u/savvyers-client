@@ -1,13 +1,13 @@
 version: '3'
 
 services:
-  savvyers-client-prod:
+  savvyers-client-dev:
     build:
       context: ../../
-      dockerfile: docker/prod/dockerfile
-    container_name: savvyers-client-prod
+      dockerfile: deploy/dev/dockerfile
+    container_name: savvyers-client-dev
     ports:
-      - 5000:3000
+      - 5003:3000
     networks:
       - default
     restart: unless-stopped

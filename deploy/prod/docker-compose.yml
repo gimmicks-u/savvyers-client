@@ -1,0 +1,7 @@
+version: '3'
+
+services:
+  savvyers-client-prod:
+    build:
+      context: ../../
+      dockerfile: deploy/prod/dockerfile

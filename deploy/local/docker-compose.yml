@@ -4,7 +4,7 @@ services:
   savvyers-client-local:
     build:
       context: ../../
-      dockerfile: docker/local/dockerfile
+      dockerfile: deploy/local/dockerfile
     container_name: savvyers-client-local
     ports:
       - 5000:3000
