@@ -21,21 +21,21 @@ GREEN_PORT="5002"
 cd $DEPLOY_PATH
 
 echo "=========================================="
-echo "[STEP 1/8] Loading Docker image..."
+echo "[STEP 1/7] Loading Docker image..."
 echo "=========================================="
 docker load -i savvyers-client-prod-image.tar
 echo "✓ Image loaded successfully"
 
 echo ""
 echo "=========================================="
-echo "[STEP 2/8] Cleaning up tarball..."
+echo "[STEP 2/7] Cleaning up tarball..."
 echo "=========================================="
 rm -f savvyers-client-prod-image.tar
 echo "✓ Tarball removed"
 
 echo ""
 echo "=========================================="
-echo "[STEP 3/8] Determining deploy target..."
+echo "[STEP 3/7] Determining deploy target..."
 echo "=========================================="
 
 # Default: deploy to Blue
